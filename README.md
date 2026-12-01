@@ -5,7 +5,7 @@
 **Конспекты · практические работы · инструменты**
 
 [![01 MATERIALS](https://img.shields.io/badge/01_MATERIALS-2563EB?style=for-the-badge&logo=readthedocs&logoColor=white&labelColor=161A13)](#учебные-материалы)
-[![02 PRACTICE](https://img.shields.io/badge/02_PRACTICE-F59E0B?style=for-the-badge&logo=task&logoColor=white&labelColor=161A13)](#практические-работы)
+[![02 PRACTICE](https://img.shields.io/badge/02_PRACTICE-F59E0B?style=for-the-badge&labelColor=161A13)](#практические-работы)
 [![03 PROJECTS](https://img.shields.io/badge/03_PROJECTS-98CB00?style=for-the-badge&logo=github&logoColor=161A13&labelColor=161A13)](#проекты)
 [![STYLE GUIDE](https://img.shields.io/badge/STYLE_GUIDE-0D9488?style=for-the-badge&logo=markdown&logoColor=white&labelColor=161A13)](./docs/README_STYLE.md)
 
