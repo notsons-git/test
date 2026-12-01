@@ -24,13 +24,17 @@
 
 ```bash
 docker version
+```
+
+![Проверка версии Docker](img/docker-check1.png)
+
+```bash
 docker info
 ```
 
-Команда `docker version` показывает версии клиента и сервера Docker. Команда `docker info` выводит общую информацию о Docker.
+![Общая информация о Docker](img/docker-check2.png)
 
-<!-- ВСТАВИТЬ СКРИНШОТ: docker-version.png -->
-<!-- Сделать скриншот терминала Ubuntu с результатом команд docker version и docker info. Сохранить файл в папку img под именем docker-version.png. -->
+Команда `docker version` показывает версии клиента и сервера Docker. Команда `docker info` выводит общую информацию о Docker.
 
 ## 2. Проверка имеющихся контейнеров и образов
 
@@ -63,11 +67,15 @@ docker rm my-nginx
 docker search nginx
 ```
 
+![Поиск образа Nginx](img/dockersearch.png)
+
 Загрузить Alpine-вариант Nginx:
 
 ```bash
 docker pull nginx:alpine
 ```
+
+![Загрузка образа Nginx](img/dockerpull.png)
 
 Проверить, что образ появился:
 
@@ -75,14 +83,13 @@ docker pull nginx:alpine
 docker images
 ```
 
+![Список загруженных образов](img/dockerimages.png)
+
 Получить подробную информацию об образе:
 
 ```bash
 docker image inspect nginx:alpine
 ```
-
-<!-- ВСТАВИТЬ СКРИНШОТ: nginx-image.png -->
-<!-- Сделать скриншот вывода docker images, где виден образ nginx с тегом alpine. Сохранить файл в папку img под именем nginx-image.png. -->
 
 ## 4. Создание и запуск контейнера
 
@@ -104,6 +111,8 @@ docker run -d --name my-nginx -p 8080:80 nginx:alpine
 docker ps
 ```
 
+![Запуск контейнера и проверка его состояния](img/run_ps.png)
+
 Открыть в браузере адрес:
 
 - Если использован порт 80: http://localhost/
@@ -115,10 +124,9 @@ docker ps
 curl http://localhost/
 ```
 
-Должна открыться стандартная приветственная страница Nginx.
+В ответ должна отобразиться стандартная HTML-страница Nginx.
 
-<!-- ВСТАВИТЬ СКРИНШОТ: nginx-browser.png -->
-<!-- Сделать скриншот открытой в браузере приветственной страницы Nginx. Сохранить файл в папку img под именем nginx-browser.png. -->
+![Проверка ответа Nginx через curl](img/curl_localhost.png)
 
 ## 5. Проверка контейнера
 
@@ -171,9 +179,6 @@ cat /etc/os-release
 exit
 ```
 
-<!-- ВСТАВИТЬ СКРИНШОТ: nginx-alpine.png -->
-<!-- Сделать скриншот терминала внутри контейнера с результатами uname -a и cat /etc/os-release, чтобы было видно Alpine Linux. Сохранить файл в папку img под именем nginx-alpine.png. -->
-
 ## 7. Управление контейнером
 
 Остановить контейнер:
@@ -221,9 +226,6 @@ docker ps
 http://localhost:81/
 
 Оба контейнера используют один образ, но имеют разные имена и порты.
-
-<!-- ВСТАВИТЬ СКРИНШОТ: nginx-two-containers.png -->
-<!-- Сделать скриншот вывода docker ps, где одновременно видны my-nginx и nginx-my, а также скриншот страницы второго контейнера по адресу localhost:81. Сохранить основной скриншот в папку img под именем nginx-two-containers.png. -->
 
 ## 9. Удаление контейнеров
 
