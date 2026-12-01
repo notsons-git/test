@@ -1,15 +1,41 @@
+<div align="center">
+
 # Docker — практические работы
 
-Две практические работы по Docker. Каждая находится в отдельной папке и содержит собственный отчёт и каталог для скриншотов.
+**Два отчёта · команды · результаты выполнения**
+
+[![DOCKER](https://img.shields.io/badge/DOCKER-PRACTICE-98CB00?style=for-the-badge&labelColor=161A13)](#работы)
+[![01 NGINX](https://img.shields.io/badge/01-NGINX-252A24?style=flat-square&labelColor=161A13)](./Nginx/README.md)
+[![02 WELCOME](https://img.shields.io/badge/02-WELCOME_TO_DOCKER-252A24?style=flat-square&labelColor=161A13)](./WelcomeToDocker/README.md)
+
+</div>
+
+[← Все учебные материалы](../README.md)
+
+---
 
 ## Работы
 
-| Работа | Описание | Отчёт |
-|---|---|---|
-| Nginx | Получение готового образа Nginx, запуск и управление контейнерами | [Nginx/README.md](./Nginx/README.md) |
-| Welcome to Docker | Запуск Welcome to Docker и знакомство с Alpine Linux внутри контейнера | [WelcomeToDocker/README.md](./WelcomeToDocker/README.md) |
+| № | Практическая работа | Что выполняется | Отчёт |
+|:--:|:--|:--|:--|
+| **01** | **Nginx** | Загрузка образа, запуск веб-сервера и управление контейнерами | [Открыть →](./Nginx/README.md) |
+| **02** | **Welcome to Docker** | Запуск готового приложения и знакомство с Alpine Linux | [Открыть →](./WelcomeToDocker/README.md) |
 
-## Структура
+## Перед началом
+
+Команды Docker выполняются в терминале Ubuntu (WSL). Alpine Linux отдельно устанавливать не нужно: он запускается внутри контейнера.
+
+Проверьте, что Docker Desktop запущен, а интеграция с Ubuntu включена в **Settings → Resources → WSL Integration**.
+
+```bash
+docker version
+docker info
+```
+
+## Структура раздела
+
+<details>
+<summary><strong>Показать структуру папок</strong></summary>
 
 ```text
 docker-tasks/
@@ -17,22 +43,15 @@ docker-tasks/
 ├── Nginx/
 │   ├── README.md
 │   └── img/
-│       └── .gitkeep
 └── WelcomeToDocker/
     ├── README.md
     └── img/
-        └── .gitkeep
 ```
 
-## Где выполнять команды
+В каждом каталоге `img/` хранятся скриншоты именно соответствующей практической работы.
 
-Команды Docker выполняются в терминале Ubuntu в WSL. Отдельно устанавливать Alpine Linux в WSL не требуется: Alpine запускается внутри Docker-контейнера. Внутри такого контейнера используются команды `apk`, а в Ubuntu — обычные команды Linux и команда `docker`.
+</details>
 
-Перед началом убедитесь, что Docker Desktop запущен, а для Ubuntu включена интеграция WSL. Проверка:
+---
 
-```bash
-docker version
-docker info
-```
-
-Если команда Docker не подключается к серверу, сначала откройте Docker Desktop в Windows и проверьте Settings → Resources → WSL Integration → Ubuntu.
+[← К учебным материалам](../README.md) · [К началу раздела ↑](#docker--практические-работы)
