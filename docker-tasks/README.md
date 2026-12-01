@@ -4,7 +4,7 @@
 
 **Две лабораторные · команды · скриншоты · результаты**
 
-[![DOCKER](https://img.shields.io/badge/DOCKER_PRACTICE-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](#работы)
+[![DOCKER](https://img.shields.io/badge/DOCKER_PRACTICE-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](#выбрать-работу)
 [![01 NGINX](https://img.shields.io/badge/01_NGINX-16A34A?style=for-the-badge&logo=nginx&logoColor=white&labelColor=161A13)](./Nginx/README.md)
 [![02 WELCOME](https://img.shields.io/badge/02_WELCOME-0D9488?style=for-the-badge&logo=alpinelinux&logoColor=white&labelColor=161A13)](./WelcomeToDocker/README.md)
 [![HOME](https://img.shields.io/badge/HOME-64748B?style=flat-square&logo=github&logoColor=white)](../README.md)
@@ -25,7 +25,7 @@
 
 | № | Практическая работа | Результат |
 |:--:|:--|:--|
-| <badge>01</badge> | **Nginx** | Образ Nginx, веб-сервер и управление контейнерами |
+| **01** | **Nginx** | Образ Nginx, веб-сервер и управление контейнерами |
 | **02** | **Welcome to Docker** | Веб-приложение и знакомство с Alpine Linux |
 
 ## Подготовка
