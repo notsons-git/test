@@ -1,26 +1,37 @@
 <div align="center">
 
-**[← Docker — практические работы](../README.md)** · **[Учебный репозиторий](../../README.md)**
+[![BACK TO DOCKER](https://img.shields.io/badge/←_DOCKER_TASKS-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](../README.md)
+[![HOME](https://img.shields.io/badge/HOME-64748B?style=flat-square&logo=github&logoColor=white)](../../README.md)
+
+# Welcome to Docker
+
+**Запуск контейнера · Alpine Linux · Fastfetch**
+
+[![CONTAINER](https://img.shields.io/badge/CONTAINER-WELCOME_TO_DOCKER-2496ED?style=flat-square&logo=docker&logoColor=white)](#3-загрузка-и-запуск-контейнера)
+[![ALPINE](https://img.shields.io/badge/OS-ALPINE_LINUX-0D9488?style=flat-square&logo=alpinelinux&logoColor=white)](#5-информация-об-операционной-системе)
+[![FASTFETCH](https://img.shields.io/badge/TOOL-FASTFETCH-F59E0B?style=flat-square)](#8-установка-и-запуск-fastfetch)
 
 </div>
 
----
+**Цель:** запустить веб-приложение, проверить его работу и познакомиться с командами Alpine Linux внутри контейнера.
 
-# Практическая работа: Welcome to Docker
+> [!NOTE]
+> Docker-команды выполняются в Ubuntu (WSL), а Alpine Linux работает внутри контейнера.
 
-**Цель:** запустить готовое веб-приложение, проверить его работу и познакомиться с командами Alpine Linux внутри контейнера.
+## Быстрая навигация
 
-> Команды Docker выполняются в Ubuntu (WSL), а Alpine Linux работает внутри контейнера.
-
-## Навигация
-
-[01 Проверка Docker](#1-проверка-docker) · [02 Порт](#2-проверка-порта-8088) · [03 Запуск](#3-загрузка-и-запуск-контейнера) · [04 Подключение](#4-вход-внутрь-контейнера) · [05 Alpine](#5-информация-об-операционной-системе) · [06 Процессы и файлы](#6-просмотр-процессов-и-файлов) · [07 Обновление](#7-обновление-пакетов-alpine) · [08 Fastfetch](#8-установка-и-запуск-fastfetch) · [09 Выход](#9-выход-из-контейнера) · [10 Очистка](#10-завершение-работы)
-
----
+[![01 CHECK](https://img.shields.io/badge/01_CHECK-2496ED?style=flat-square)](#1-проверка-docker)
+[![02 PORT](https://img.shields.io/badge/02_PORT-0D9488?style=flat-square)](#2-проверка-порта-8088)
+[![03 RUN](https://img.shields.io/badge/03_RUN-16A34A?style=flat-square)](#3-загрузка-и-запуск-контейнера)
+[![04 SHELL](https://img.shields.io/badge/04_SHELL-F59E0B?style=flat-square)](#4-вход-внутрь-контейнера)
+[![05 OS](https://img.shields.io/badge/05_OS-0D9488?style=flat-square)](#5-информация-об-операционной-системе)
+[![06 TOP](https://img.shields.io/badge/06_TOP-2496ED?style=flat-square)](#6-просмотр-процессов-и-файлов)
+[![07 UPDATE](https://img.shields.io/badge/07_UPDATE-F59E0B?style=flat-square)](#7-обновление-пакетов-alpine)
+[![08 FASTFETCH](https://img.shields.io/badge/08_FASTFETCH-0D9488?style=flat-square)](#8-установка-и-запуск-fastfetch)
+[![09 EXIT](https://img.shields.io/badge/09_EXIT-64748B?style=flat-square)](#9-выход-из-контейнера)
+[![10 CLEANUP](https://img.shields.io/badge/10_CLEANUP-DC5A5A?style=flat-square)](#10-завершение-работы)
 
 ## 1. Проверка Docker
-
-Проверим, что Docker доступен и работает:
 
 ```bash
 docker version
@@ -36,19 +47,16 @@ docker info
 
 ## 2. Проверка порта 8088
 
-Проверим, свободен ли порт 8088:
-
 ```bash
 netstat -tuln | grep :8088
 ```
 
 ![Проверка порта 8088](img/8088.png)
 
-Если порт занят, можно использовать другой свободный порт, например 8089.
+> [!TIP]
+> Если порт занят, выбери другой свободный порт, например 8089, и укажи его при запуске контейнера и в адресе браузера.
 
 ## 3. Загрузка и запуск контейнера
-
-Загрузим и запустим образ приложения:
 
 ```bash
 docker run -d -p 8088:80 --name welcome-to-docker docker/welcome-to-docker
@@ -57,8 +65,6 @@ docker ps
 
 ![Запуск и проверка контейнера](img/dockerrun_dockerps.png)
 
-Посмотрим доступные образы и подробную информацию о контейнере:
-
 ```bash
 docker images
 docker inspect welcome-to-docker
@@ -66,44 +72,42 @@ docker inspect welcome-to-docker
 
 ![Список образов и информация о контейнере](img/dockerimages_dockerinspect.png)
 
-Откроем приложение в браузере по адресу http://localhost:8088/.
+Открой приложение: **http://localhost:8088/**
 
 ![Страница Welcome to Docker](img/welcome_page.png)
 
 ## 4. Вход внутрь контейнера
 
-Откроем командную оболочку контейнера:
-
 ```bash
 docker exec -it welcome-to-docker /bin/sh
 ```
 
-## 5. Информация об операционной системе
+Следующие команды выполняются уже внутри контейнера.
 
-Посмотрим сведения о системе:
+## 5. Информация об операционной системе
 
 ```sh
 uname -a
 cat /etc/os-release
 ```
 
-В выводе указано название используемого дистрибутива — Alpine Linux.
+В выводе должно быть указано название дистрибутива — Alpine Linux.
 
 ![Информация об операционной системе](img/uname_cat.png)
 
 ## 6. Просмотр процессов и файлов
 
-Запустим просмотр процессов:
+Запусти просмотр процессов:
 
 ```sh
 top
 ```
 
-Для выхода из программы нажмём клавишу `q`.
+Для выхода нажми клавишу `q`.
 
 ![Список процессов](img/top.png)
 
-Посмотрим структуру файлов и каталогов:
+Посмотри структуру файлов:
 
 ```sh
 tree
@@ -113,8 +117,6 @@ tree
 
 ## 7. Обновление пакетов Alpine
 
-Обновим список пакетов и установленные пакеты:
-
 ```sh
 apk update && apk upgrade
 ```
@@ -122,8 +124,6 @@ apk update && apk upgrade
 ![Обновление пакетов Alpine](img/update_upgrade.png)
 
 ## 8. Установка и запуск Fastfetch
-
-Установим и запустим Fastfetch:
 
 ```sh
 apk add fastfetch
@@ -134,8 +134,6 @@ fastfetch
 
 ## 9. Выход из контейнера
 
-Выйдем из оболочки контейнера:
-
 ```sh
 exit
 ```
@@ -144,7 +142,7 @@ exit
 
 ## 10. Завершение работы
 
-Остановим и удалим контейнер:
+Останови и удали контейнер:
 
 ```bash
 docker stop welcome-to-docker
@@ -152,16 +150,24 @@ docker rm welcome-to-docker
 docker ps -a
 ```
 
-Образ при необходимости можно удалить отдельно:
+<details>
+<summary><strong>Необязательно: удалить загруженный образ</strong></summary>
 
 ```bash
 docker rmi docker/welcome-to-docker
 ```
 
-## Вывод
+Образ можно оставить, чтобы не загружать его повторно.
 
-В ходе работы был запущен контейнер Welcome to Docker и проверена доступность веб-приложения. Внутри контейнера изучена Alpine Linux: просмотрены сведения об ОС, процессы и структура каталогов, обновлены пакеты и установлен Fastfetch.
+</details>
 
----
+## Результат
 
-[← Ко всем практическим работам Docker](../README.md) · [К учебному репозиторию](../../README.md) · [К началу отчёта ↑](#практическая-работа-welcome-to-docker)
+Контейнер Welcome to Docker запущен, веб-страница проверена в браузере. Внутри Alpine Linux просмотрены сведения об ОС, процессы и структура каталогов, обновлены пакеты и установлен Fastfetch.
+
+<div align="center">
+
+[![BACK TO DOCKER](https://img.shields.io/badge/←_ALL_DOCKER_TASKS-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](../README.md)
+[![TOP](https://img.shields.io/badge/↑_TOP-64748B?style=flat-square)](#welcome-to-docker)
+
+</div>

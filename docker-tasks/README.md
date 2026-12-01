@@ -2,40 +2,34 @@
 
 # Docker — практические работы
 
-**Два отчёта · команды · результаты выполнения**
+**Две лабораторные · команды · скриншоты · результаты**
 
-[![DOCKER](https://img.shields.io/badge/DOCKER-PRACTICE-98CB00?style=for-the-badge&labelColor=161A13)](#работы)
-[![01 NGINX](https://img.shields.io/badge/01-NGINX-252A24?style=flat-square&labelColor=161A13)](./Nginx/README.md)
-[![02 WELCOME](https://img.shields.io/badge/02-WELCOME_TO_DOCKER-252A24?style=flat-square&labelColor=161A13)](./WelcomeToDocker/README.md)
+[![DOCKER](https://img.shields.io/badge/DOCKER_PRACTICE-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](#выбрать-работу)
+[![HOME](https://img.shields.io/badge/HOME-64748B?style=flat-square&logo=github&logoColor=white)](../README.md)
 
 </div>
 
-[← Все учебные материалы](../README.md)
+## Выбрать работу
 
----
+| № | Практическая работа | Что внутри | Переход |
+|:--:|---|---|:--:|
+| **01** | **[Nginx](./Nginx/README.md)** | Загрузка образа, запуск веб-сервера и управление контейнерами. | [![Открыть](https://img.shields.io/badge/OPEN-16A34A?style=flat-square&logo=github&logoColor=white)](./Nginx/README.md) |
+| **02** | **[Welcome to Docker](./WelcomeToDocker/README.md)** | Запуск готового приложения и знакомство с Alpine Linux. | [![Открыть](https://img.shields.io/badge/OPEN-0D9488?style=flat-square&logo=github&logoColor=white)](./WelcomeToDocker/README.md) |
 
-## Работы
+## Подготовка
 
-| № | Практическая работа | Что выполняется | Отчёт |
-|:--:|:--|:--|:--|
-| **01** | **Nginx** | Загрузка образа, запуск веб-сервера и управление контейнерами | [Открыть →](./Nginx/README.md) |
-| **02** | **Welcome to Docker** | Запуск готового приложения и знакомство с Alpine Linux | [Открыть →](./WelcomeToDocker/README.md) |
+> [!NOTE]
+> Команды Docker выполняются в Ubuntu (WSL). Alpine Linux отдельно устанавливать не нужно — он работает внутри контейнера.
 
-## Перед началом
-
-Команды Docker выполняются в терминале Ubuntu (WSL). Alpine Linux отдельно устанавливать не нужно: он запускается внутри контейнера.
-
-Проверьте, что Docker Desktop запущен, а интеграция с Ubuntu включена в **Settings → Resources → WSL Integration**.
+Проверь, что Docker Desktop запущен, а интеграция с Ubuntu включена в **Settings → Resources → WSL Integration**.
 
 ```bash
 docker version
 docker info
 ```
 
-## Структура раздела
-
 <details>
-<summary><strong>Показать структуру папок</strong></summary>
+<summary><strong>📁 Показать структуру папок</strong></summary>
 
 ```text
 docker-tasks/
@@ -48,10 +42,12 @@ docker-tasks/
     └── img/
 ```
 
-В каждом каталоге `img/` хранятся скриншоты именно соответствующей практической работы.
+В каждом каталоге `img/` лежат скриншоты соответствующей работы.
 
 </details>
 
----
-
-[← К учебным материалам](../README.md) · [К началу раздела ↑](#docker--практические-работы)
+<p align="center">
+  <a href="../README.md">
+    <img src="https://img.shields.io/badge/←_BACK_TO_STUDY_REPOSITORY-64748B?style=flat-square&logo=github&logoColor=white" alt="Назад к учебному репозиторию">
+  </a>
+</p>
