@@ -2,40 +2,43 @@
 
 # Docker — практические работы
 
-**Два отчёта · команды · результаты выполнения**
+**Две лабораторные · команды · скриншоты · результаты**
 
-[![DOCKER](https://img.shields.io/badge/DOCKER-PRACTICE-98CB00?style=for-the-badge&labelColor=161A13)](#работы)
-[![01 NGINX](https://img.shields.io/badge/01-NGINX-252A24?style=flat-square&labelColor=161A13)](./Nginx/README.md)
-[![02 WELCOME](https://img.shields.io/badge/02-WELCOME_TO_DOCKER-252A24?style=flat-square&labelColor=161A13)](./WelcomeToDocker/README.md)
+[![DOCKER](https://img.shields.io/badge/DOCKER_PRACTICE-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](#работы)
+[![01 NGINX](https://img.shields.io/badge/01_NGINX-16A34A?style=for-the-badge&logo=nginx&logoColor=white&labelColor=161A13)](./Nginx/README.md)
+[![02 WELCOME](https://img.shields.io/badge/02_WELCOME-0D9488?style=for-the-badge&logo=alpinelinux&logoColor=white&labelColor=161A13)](./WelcomeToDocker/README.md)
+[![HOME](https://img.shields.io/badge/HOME-64748B?style=flat-square&logo=github&logoColor=white)](../README.md)
 
 </div>
 
-[← Все учебные материалы](../README.md)
+> [!NOTE]
+> Docker запускается из Ubuntu (WSL). Alpine Linux отдельно устанавливать не нужно — он работает внутри контейнера.
 
----
+## Выбрать работу
 
-## Работы
+<div align="center">
 
-| № | Практическая работа | Что выполняется | Отчёт |
-|:--:|:--|:--|:--|
-| **01** | **Nginx** | Загрузка образа, запуск веб-сервера и управление контейнерами | [Открыть →](./Nginx/README.md) |
-| **02** | **Welcome to Docker** | Запуск готового приложения и знакомство с Alpine Linux | [Открыть →](./WelcomeToDocker/README.md) |
+[![NGINX REPORT](https://img.shields.io/badge/OPEN_NGINX_REPORT-16A34A?style=for-the-badge&logo=nginx&logoColor=white&labelColor=161A13)](./Nginx/README.md)
+[![WELCOME REPORT](https://img.shields.io/badge/OPEN_WELCOME_REPORT-0D9488?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](./WelcomeToDocker/README.md)
 
-## Перед началом
+</div>
 
-Команды Docker выполняются в терминале Ubuntu (WSL). Alpine Linux отдельно устанавливать не нужно: он запускается внутри контейнера.
+| № | Практическая работа | Результат |
+|:--:|:--|:--|
+| <badge>01</badge> | **Nginx** | Образ Nginx, веб-сервер и управление контейнерами |
+| **02** | **Welcome to Docker** | Веб-приложение и знакомство с Alpine Linux |
 
-Проверьте, что Docker Desktop запущен, а интеграция с Ubuntu включена в **Settings → Resources → WSL Integration**.
+## Подготовка
+
+Проверь, что Docker Desktop запущен, а интеграция с Ubuntu включена в **Settings → Resources → WSL Integration**.
 
 ```bash
 docker version
 docker info
 ```
 
-## Структура раздела
-
 <details>
-<summary><strong>Показать структуру папок</strong></summary>
+<summary><strong>📁 Показать структуру папок</strong></summary>
 
 ```text
 docker-tasks/
@@ -48,10 +51,8 @@ docker-tasks/
     └── img/
 ```
 
-В каждом каталоге `img/` хранятся скриншоты именно соответствующей практической работы.
+В каждом каталоге `img/` лежат скриншоты соответствующей работы.
 
 </details>
 
----
-
-[← К учебным материалам](../README.md) · [К началу раздела ↑](#docker--практические-работы)
+[![BACK](https://img.shields.io/badge/BACK_TO_STUDY_REPOSITORY-64748B?style=flat-square&logo=github&logoColor=white)](../README.md)
