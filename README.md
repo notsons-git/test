@@ -22,6 +22,8 @@
 | Скрипты Bash | [папка scripts](./bash-practicals/scripts/) |
 | Скриншоты заданий | [папка img](./bash-practicals/img/) |
 
+| Docker — практические работы | [docker-tasks](./docker-tasks/README.md) |
+
 ## Другие проекты
 
 | Проект | Ссылка | Описание |
