@@ -11,20 +11,10 @@
 
 ## Выбрать работу
 
-<p align="center">
-  <a href="./Nginx/README.md">
-    <img src="https://img.shields.io/badge/01_OPEN_NGINX-16A34A?style=for-the-badge&logo=nginx&logoColor=white&labelColor=161A13" alt="Открыть практическую работу Nginx">
-  </a>
-  &nbsp;
-  <a href="./WelcomeToDocker/README.md">
-    <img src="https://img.shields.io/badge/02_OPEN_WELCOME_TO_DOCKER-0D9488?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13" alt="Открыть практическую работу Welcome to Docker">
-  </a>
-</p>
-
-Нажми на нужную кнопку:
-
-- [**01 · Nginx**](./Nginx/README.md) — загрузка образа, запуск веб-сервера и управление контейнерами.
-- [**02 · Welcome to Docker**](./WelcomeToDocker/README.md) — запуск готового приложения и знакомство с Alpine Linux.
+| № | Практическая работа | Что внутри | Переход |
+|:--:|---|---|:--:|
+| **01** | **[Nginx](./Nginx/README.md)** | Загрузка образа, запуск веб-сервера и управление контейнерами. | [![Открыть](https://img.shields.io/badge/OPEN-16A34A?style=flat-square&logo=github&logoColor=white)](./Nginx/README.md) |
+| **02** | **[Welcome to Docker](./WelcomeToDocker/README.md)** | Запуск готового приложения и знакомство с Alpine Linux. | [![Открыть](https://img.shields.io/badge/OPEN-0D9488?style=flat-square&logo=github&logoColor=white)](./WelcomeToDocker/README.md) |
 
 ## Подготовка
 
