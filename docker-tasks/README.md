@@ -9,11 +9,6 @@
 [![02 WELCOME](https://img.shields.io/badge/02_WELCOME-0D9488?style=for-the-badge&logo=alpinelinux&logoColor=white&labelColor=161A13)](./WelcomeToDocker/README.md)
 [![HOME](https://img.shields.io/badge/HOME-64748B?style=flat-square&logo=github&logoColor=white)](../README.md)
 
-</div>
-
-> [!NOTE]
-> Docker запускается из Ubuntu (WSL). Alpine Linux отдельно устанавливать не нужно — он работает внутри контейнера.
-
 ## Выбрать работу
 
 <div align="center">
