@@ -35,26 +35,25 @@
 
 </div>
 
-| Работа | Что внутри |
-|:--|:--|
-| **Bash** | 8 заданий, исходные скрипты и скриншоты выполнения |
-| **Docker** | Nginx, Welcome to Docker, отчёты и результаты |
+| Работа | Что внутри | Переход |
+|:--|:--|:--|
+| **Bash** | 8 заданий, исходные скрипты и скриншоты выполнения | [Открыть практические работы](./bash-practicals/README.md) |
+| **Docker** | Nginx, Welcome to Docker, отчёты и результаты | [Открыть лабораторные](./docker-tasks/README.md) |
 
 ## 🚀 Проекты
 
-| Проект | Описание | Ссылка |
+| Проект | Описание | Переход |
 |:--|:--|:--|
-| **PlayPick** | Лаунчер и рулетка для выбора игры из локальной библиотеки | [![Open](https://img.shields.io/badge/OPEN-98CB00?style=flat-square&logo=github&logoColor=161A13)](https://github.com/notsons-git/PlayPick) |
-| **Hardware Architecture** | Конспекты, домашние и классные работы | [![Open](https://img.shields.io/badge/OPEN-2496ED?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/Hardware_architecture) |
-| **NotAconverter** | Конвертер файловых форматов | [![Open](https://img.shields.io/badge/OPEN-0D9488?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/notaconverter) |
-| **Сайт о «Менталисте»** | Фан-сайт по мотивам сериала | [![VISIT](https://img.shields.io/badge/VISIT-F59E0B?style=flat-square)](https://notsons-git.github.io/my-site/) |
-| **Печь & Искра** | Сайт-визитка пиццерии | [![OPEN](https://img.shields.io/badge/OPEN-DC5A5A?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/my-web-site) |
+| **PlayPick** | Лаунчер и рулетка для выбора игры из локальной библиотеки | [Открыть проект](https://github.com/notsons-git/PlayPick) |
+| **Hardware Architecture** | Конспекты, домашние и классные работы | [Открыть репозиторий](https://github.com/notsons-git/Hardware_architecture) |
+| **NotAconverter** | Конвертер файловых форматов | [Открыть проект](https://github.com/notsons-git/notaconverter) |
+| **Сайт о «Менталисте»** | Фан-сайт по мотивам сериала | [Посетить сайт](https://notsons-git.github.io/my-site/) |
+| **Печь & Искра** | Сайт-визитка пиццерии | [Открыть сайт](https://github.com/notsons-git/my-web-site) |
 
 ## 🎨 Единый стиль оформления
 
 [![README STYLE GUIDE](https://img.shields.io/badge/OPEN_STYLE_GUIDE-0D9488?style=for-the-badge&logo=markdown&logoColor=white&labelColor=161A13)](./docs/README_STYLE.md)
 
-Новые материалы оформляются по общей системе: цветная навигация, короткие пояснения, подсвеченные команды, скриншоты по шагам и раскрывающиеся блоки для дополнительных сведений.
 
 <details>
 <summary><strong>Как устроен репозиторий</strong></summary>
