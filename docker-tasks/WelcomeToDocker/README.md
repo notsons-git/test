@@ -1,74 +1,57 @@
 <div align="center">
 
-[![BACK TO DOCKER](https://img.shields.io/badge/←_DOCKER_TASKS-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](../README.md)
-[![HOME](https://img.shields.io/badge/HOME-64748B?style=flat-square&logo=github&logoColor=white)](../../README.md)
+[![BACK TO DOCKER](https://img.shields.io/badge/←_DOCKER_TASKS-98CB00?style=for-the-badge&labelColor=161A13)](../README.md)
 
 # Welcome to Docker
 
 **Запуск контейнера · Alpine Linux · Fastfetch**
 
-[![CONTAINER](https://img.shields.io/badge/CONTAINER-WELCOME_TO_DOCKER-2496ED?style=flat-square&logo=docker&logoColor=white)](#3-загрузка-и-запуск-контейнера)
-[![ALPINE](https://img.shields.io/badge/OS-ALPINE_LINUX-0D9488?style=flat-square&logo=alpinelinux&logoColor=white)](#5-информация-об-операционной-системе)
-[![FASTFETCH](https://img.shields.io/badge/TOOL-FASTFETCH-F59E0B?style=flat-square)](#8-установка-и-запуск-fastfetch)
-
 </div>
 
 **Цель:** запустить веб-приложение, проверить его работу и познакомиться с командами Alpine Linux внутри контейнера.
 
-> [!NOTE]
-> Docker-команды выполняются в Ubuntu (WSL), а Alpine Linux работает внутри контейнера.
+Docker-команды выполняются в Ubuntu (WSL), а Alpine Linux работает внутри контейнера.
 
-## Быстрая навигация
+## Содержание
 
-[![01 CHECK](https://img.shields.io/badge/01_CHECK-2496ED?style=flat-square)](#1-проверка-docker)
-[![02 PORT](https://img.shields.io/badge/02_PORT-0D9488?style=flat-square)](#2-проверка-порта-8088)
-[![03 RUN](https://img.shields.io/badge/03_RUN-16A34A?style=flat-square)](#3-загрузка-и-запуск-контейнера)
-[![04 SHELL](https://img.shields.io/badge/04_SHELL-F59E0B?style=flat-square)](#4-вход-внутрь-контейнера)
-[![05 OS](https://img.shields.io/badge/05_OS-0D9488?style=flat-square)](#5-информация-об-операционной-системе)
-[![06 TOP](https://img.shields.io/badge/06_TOP-2496ED?style=flat-square)](#6-просмотр-процессов-и-файлов)
-[![07 UPDATE](https://img.shields.io/badge/07_UPDATE-F59E0B?style=flat-square)](#7-обновление-пакетов-alpine)
-[![08 FASTFETCH](https://img.shields.io/badge/08_FASTFETCH-0D9488?style=flat-square)](#8-установка-и-запуск-fastfetch)
-[![09 EXIT](https://img.shields.io/badge/09_EXIT-64748B?style=flat-square)](#9-выход-из-контейнера)
-[![10 CLEANUP](https://img.shields.io/badge/10_CLEANUP-DC5A5A?style=flat-square)](#10-завершение-работы)
+1. [Проверка Docker](#1-проверка-docker)
+2. [Проверка порта 8088](#2-проверка-порта-8088)
+3. [Загрузка и запуск контейнера](#3-загрузка-и-запуск-контейнера)
+4. [Вход внутрь контейнера](#4-вход-внутрь-контейнера)
+5. [Информация об операционной системе](#5-информация-об-операционной-системе)
+6. [Просмотр процессов и файлов](#6-просмотр-процессов-и-файлов)
+7. [Обновление пакетов Alpine](#7-обновление-пакетов-alpine)
+8. [Установка и запуск Fastfetch](#8-установка-и-запуск-fastfetch)
+9. [Выход из контейнера](#9-выход-из-контейнера)
+10. [Завершение работы](#10-завершение-работы)
 
 ## 1. Проверка Docker
 
-```bash
-docker version
-```
+    docker version
 
 ![Проверка версии Docker](img/docker-check1.png)
 
-```bash
-docker info
-```
+    docker info
 
 ![Информация о Docker](img/docker-check2.png)
 
 ## 2. Проверка порта 8088
 
-```bash
-netstat -tuln | grep :8088
-```
+    netstat -tuln | grep :8088
 
 ![Проверка порта 8088](img/8088.png)
 
-> [!TIP]
-> Если порт занят, выбери другой свободный порт, например 8089, и укажи его при запуске контейнера и в адресе браузера.
+Если порт занят, выбери другой свободный порт, например 8089, и укажи его при запуске контейнера и в адресе браузера.
 
 ## 3. Загрузка и запуск контейнера
 
-```bash
-docker run -d -p 8088:80 --name welcome-to-docker docker/welcome-to-docker
-docker ps
-```
+    docker run -d -p 8088:80 --name welcome-to-docker docker/welcome-to-docker
+    docker ps
 
 ![Запуск и проверка контейнера](img/dockerrun_dockerps.png)
 
-```bash
-docker images
-docker inspect welcome-to-docker
-```
+    docker images
+    docker inspect welcome-to-docker
 
 ![Список образов и информация о контейнере](img/dockerimages_dockerinspect.png)
 
@@ -78,18 +61,14 @@ docker inspect welcome-to-docker
 
 ## 4. Вход внутрь контейнера
 
-```bash
-docker exec -it welcome-to-docker /bin/sh
-```
+    docker exec -it welcome-to-docker /bin/sh
 
 Следующие команды выполняются уже внутри контейнера.
 
 ## 5. Информация об операционной системе
 
-```sh
-uname -a
-cat /etc/os-release
-```
+    uname -a
+    cat /etc/os-release
 
 В выводе должно быть указано название дистрибутива — Alpine Linux.
 
@@ -99,44 +78,34 @@ cat /etc/os-release
 
 Запусти просмотр процессов:
 
-```sh
-top
-```
+    top
 
-Для выхода нажми клавишу `q`.
+Для выхода нажми клавишу <code>q</code>.
 
 ![Список процессов](img/top.png)
 
 Посмотри структуру файлов:
 
-```sh
-tree
-```
+    tree
 
 ![Структура каталогов](img/tree.png)
 
 ## 7. Обновление пакетов Alpine
 
-```sh
-apk update && apk upgrade
-```
+    apk update && apk upgrade
 
 ![Обновление пакетов Alpine](img/update_upgrade.png)
 
 ## 8. Установка и запуск Fastfetch
 
-```sh
-apk add fastfetch
-fastfetch
-```
+    apk add fastfetch
+    fastfetch
 
 ![Установка и запуск Fastfetch](img/apkfastfetch_fastfetch.png)
 
 ## 9. Выход из контейнера
 
-```sh
-exit
-```
+    exit
 
 ![Выход из контейнера](img/exit.png)
 
@@ -144,18 +113,14 @@ exit
 
 Останови и удали контейнер:
 
-```bash
-docker stop welcome-to-docker
-docker rm welcome-to-docker
-docker ps -a
-```
+    docker stop welcome-to-docker
+    docker rm welcome-to-docker
+    docker ps -a
 
 <details>
 <summary><strong>Необязательно: удалить загруженный образ</strong></summary>
 
-```bash
-docker rmi docker/welcome-to-docker
-```
+    docker rmi docker/welcome-to-docker
 
 Образ можно оставить, чтобы не загружать его повторно.
 
@@ -165,9 +130,4 @@ docker rmi docker/welcome-to-docker
 
 Контейнер Welcome to Docker запущен, веб-страница проверена в браузере. Внутри Alpine Linux просмотрены сведения об ОС, процессы и структура каталогов, обновлены пакеты и установлен Fastfetch.
 
-<div align="center">
-
-[![BACK TO DOCKER](https://img.shields.io/badge/←_ALL_DOCKER_TASKS-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](../README.md)
-[![TOP](https://img.shields.io/badge/↑_TOP-64748B?style=flat-square)](#welcome-to-docker)
-
-</div>
+[← Ко всем Docker-практическим работам](../README.md) · [Наверх](#welcome-to-docker)
