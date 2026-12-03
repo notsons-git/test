@@ -26,57 +26,75 @@
 
 ## 1. Проверка Docker
 
-    docker version
+```bash
+docker version
+```
 
 ![Проверка версии Docker](img/docker-check1.png)
 
-    docker info
+```bash
+docker info
+```
 
 ![Общая информация о Docker](img/docker-check2.png)
 
 ## 2. Проверка имеющихся контейнеров и образов
 
-    docker ps -a
-    docker images
+```bash
+docker ps -a
+docker images
+```
 
 > [!WARNING]
 > Не удаляй все контейнеры и образы компьютера: это может затронуть другие проекты. Удалять нужно только контейнеры, созданные для этой практической работы.
 
 Если контейнер <code>my-nginx</code> уже существует и относится к этой работе, его можно остановить и удалить:
 
-    docker stop my-nginx
-    docker rm my-nginx
+```bash
+docker stop my-nginx
+docker rm my-nginx
+```
 
 ## 3. Получение образа Nginx
 
 Найти доступные варианты образа:
 
-    docker search nginx
+```bash
+docker search nginx
+```
 
 ![Поиск образа Nginx](img/dockersearch.png)
 
 Загрузить Alpine-вариант Nginx:
 
-    docker pull nginx:alpine
+```bash
+docker pull nginx:alpine
+```
 
 ![Загрузка образа Nginx](img/dockerpull.png)
 
 Проверить загруженные образы:
 
-    docker images
+```bash
+docker images
+```
 
 ![Список загруженных образов](img/dockerimages.png)
 
 Посмотреть подробную информацию об образе:
 
-    docker image inspect nginx:alpine
+```bash
+docker image inspect nginx:alpine
+```
 
 ## 4. Создание и запуск контейнера
 
 Запустить Nginx в фоновом режиме:
 
-    docker run -d --name my-nginx -p 80:80 nginx:alpine
-    docker ps
+```bash
+docker run -d --name my-nginx -p 80:80 nginx:alpine
+docker ps
+```
 
 ![Запуск контейнера и проверка состояния](img/run_ps.png)
 
@@ -88,7 +106,9 @@
 
 Проверить ответ сервера через терминал:
 
-    curl http://localhost/
+```bash
+curl http://localhost/
+```
 
 ![Проверка ответа Nginx через curl](img/curl_localhost.png)
 
@@ -99,19 +119,27 @@
 
 Подробная информация:
 
-    docker inspect my-nginx
+```bash
+docker inspect my-nginx
+```
 
 Журналы контейнера:
 
-    docker logs my-nginx
+```bash
+docker logs my-nginx
+```
 
 Процессы внутри контейнера:
 
-    docker top my-nginx
+```bash
+docker top my-nginx
+```
 
 Использование ресурсов:
 
-    docker stats my-nginx
+```bash
+docker stats my-nginx
+```
 
 Для выхода из режима статистики нажми Ctrl+C.
 
@@ -121,30 +149,40 @@
 
 Открыть командную оболочку:
 
-    docker exec -it my-nginx /bin/sh
+```bash
+docker exec -it my-nginx /bin/sh
+```
 
 Посмотреть информацию об ОС:
 
-    uname -a
-    cat /etc/os-release
+```sh
+uname -a
+cat /etc/os-release
+```
 
 В выводе должна быть указана Alpine Linux.
 
 Выйти из контейнера:
 
-    exit
+```sh
+exit
+```
 
 ## 7. Управление контейнером
 
 Остановить контейнер и проверить его состояние:
 
-    docker stop my-nginx
-    docker ps -a
+```bash
+docker stop my-nginx
+docker ps -a
+```
 
 Перезапустить и снова проверить:
 
-    docker restart my-nginx
-    docker ps
+```bash
+docker restart my-nginx
+docker ps
+```
 
 После перезапуска веб-сервер снова должен отвечать на запросы.
 
@@ -152,8 +190,10 @@
 
 Создать ещё один контейнер из того же образа, но с другим именем и портом:
 
-    docker run -d --name nginx-my -p 81:80 nginx:alpine
-    docker ps
+```bash
+docker run -d --name nginx-my -p 81:80 nginx:alpine
+docker ps
+```
 
 Открыть второй контейнер: **http://localhost:81/**
 
@@ -163,16 +203,20 @@
 
 Остановить и удалить только контейнеры этой работы:
 
-    docker stop my-nginx nginx-my
-    docker rm my-nginx nginx-my
-    docker ps -a
+```bash
+docker stop my-nginx nginx-my
+docker rm my-nginx nginx-my
+docker ps -a
+```
 
 <details>
 <summary><strong>Необязательно: удалить образ Nginx</strong></summary>
 
 Если образ больше не понадобится:
 
-    docker rmi nginx:alpine
+```bash
+docker rmi nginx:alpine
+```
 
 Его можно оставить для следующих практических работ, чтобы не загружать повторно.
 
