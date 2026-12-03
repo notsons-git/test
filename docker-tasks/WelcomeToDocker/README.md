@@ -27,17 +27,23 @@ Docker-команды выполняются в Ubuntu (WSL), а Alpine Linux р
 
 ## 1. Проверка Docker
 
-    docker version
+```bash
+docker version
+```
 
 ![Проверка версии Docker](img/docker-check1.png)
 
-    docker info
+```bash
+docker info
+```
 
 ![Информация о Docker](img/docker-check2.png)
 
 ## 2. Проверка порта 8088
 
-    netstat -tuln | grep :8088
+```bash
+netstat -tuln | grep :8088
+```
 
 ![Проверка порта 8088](img/8088.png)
 
@@ -45,13 +51,17 @@ Docker-команды выполняются в Ubuntu (WSL), а Alpine Linux р
 
 ## 3. Загрузка и запуск контейнера
 
-    docker run -d -p 8088:80 --name welcome-to-docker docker/welcome-to-docker
-    docker ps
+```bash
+docker run -d -p 8088:80 --name welcome-to-docker docker/welcome-to-docker
+docker ps
+```
 
 ![Запуск и проверка контейнера](img/dockerrun_dockerps.png)
 
-    docker images
-    docker inspect welcome-to-docker
+```bash
+docker images
+docker inspect welcome-to-docker
+```
 
 ![Список образов и информация о контейнере](img/dockerimages_dockerinspect.png)
 
@@ -61,14 +71,18 @@ Docker-команды выполняются в Ubuntu (WSL), а Alpine Linux р
 
 ## 4. Вход внутрь контейнера
 
-    docker exec -it welcome-to-docker /bin/sh
+```bash
+docker exec -it welcome-to-docker /bin/sh
+```
 
 Следующие команды выполняются уже внутри контейнера.
 
 ## 5. Информация об операционной системе
 
-    uname -a
-    cat /etc/os-release
+```sh
+uname -a
+cat /etc/os-release
+```
 
 В выводе должно быть указано название дистрибутива — Alpine Linux.
 
@@ -78,7 +92,9 @@ Docker-команды выполняются в Ubuntu (WSL), а Alpine Linux р
 
 Запусти просмотр процессов:
 
-    top
+```sh
+top
+```
 
 Для выхода нажми клавишу <code>q</code>.
 
@@ -86,26 +102,34 @@ Docker-команды выполняются в Ubuntu (WSL), а Alpine Linux р
 
 Посмотри структуру файлов:
 
-    tree
+```sh
+tree
+```
 
 ![Структура каталогов](img/tree.png)
 
 ## 7. Обновление пакетов Alpine
 
-    apk update && apk upgrade
+```sh
+apk update && apk upgrade
+```
 
 ![Обновление пакетов Alpine](img/update_upgrade.png)
 
 ## 8. Установка и запуск Fastfetch
 
-    apk add fastfetch
-    fastfetch
+```sh
+apk add fastfetch
+fastfetch
+```
 
 ![Установка и запуск Fastfetch](img/apkfastfetch_fastfetch.png)
 
 ## 9. Выход из контейнера
 
-    exit
+```sh
+exit
+```
 
 ![Выход из контейнера](img/exit.png)
 
@@ -113,14 +137,18 @@ Docker-команды выполняются в Ubuntu (WSL), а Alpine Linux р
 
 Останови и удали контейнер:
 
-    docker stop welcome-to-docker
-    docker rm welcome-to-docker
-    docker ps -a
+```bash
+docker stop welcome-to-docker
+docker rm welcome-to-docker
+docker ps -a
+```
 
 <details>
 <summary><strong>Необязательно: удалить загруженный образ</strong></summary>
 
-    docker rmi docker/welcome-to-docker
+```bash
+docker rmi docker/welcome-to-docker
+```
 
 Образ можно оставить, чтобы не загружать его повторно.
 
