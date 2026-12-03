@@ -28,27 +28,20 @@
 
 ## 🧪 Практические работы
 
-<div align="center">
-
-<a href="./bash-practicals/README.md"><img src="https://img.shields.io/badge/BASH-8_TASKS-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=161A13" alt="BASH PRACTICALS"></a>
-<a href="./docker-tasks/README.md"><img src="https://img.shields.io/badge/DOCKER-2_LABS-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13" alt="DOCKER PRACTICALS"></a>
-
-</div>
-
-| Работа | Что внутри | Переход |
-|:--|:--|:--|
-| **Bash** | 8 заданий, исходные скрипты и скриншоты выполнения | [Открыть практические работы](./bash-practicals/README.md) |
-| **Docker** | Nginx, Welcome to Docker, отчёты и результаты | [Открыть лабораторные](./docker-tasks/README.md) |
+| Работа | Быстрый переход |
+|:--|:--|
+| **Bash** | [![Bash](https://img.shields.io/badge/BASH-8_TASKS-4EAA25?style=flat-square&logo=gnubash&logoColor=white)](./bash-practicals/README.md) [8 заданий и скрипты](./bash-practicals/README.md) |
+| **Docker** | [![Docker](https://img.shields.io/badge/DOCKER-2_LABS-2496ED?style=flat-square&logo=docker&logoColor=white)](./docker-tasks/README.md) [2 лабораторные: Nginx и Docker](./docker-tasks/README.md) |
 
 ## 🚀 Проекты
 
-| Проект | Описание | Переход |
-|:--|:--|:--|
-| **PlayPick** | Лаунчер и рулетка для выбора игры из локальной библиотеки | [Открыть проект](https://github.com/notsons-git/PlayPick) |
-| **Hardware Architecture** | Конспекты, домашние и классные работы | [Открыть репозиторий](https://github.com/notsons-git/Hardware_architecture) |
-| **NotAconverter** | Конвертер файловых форматов | [Открыть проект](https://github.com/notsons-git/notaconverter) |
-| **Сайт о «Менталисте»** | Фан-сайт по мотивам сериала | [Посетить сайт](https://notsons-git.github.io/my-site/) |
-| **Печь & Искра** | Сайт-визитка пиццерии | [Открыть сайт](https://github.com/notsons-git/my-web-site) |
+| Проект | Быстрый переход |
+|:--|:--|
+| **PlayPick** | [![PlayPick](https://img.shields.io/badge/PLAYPICK-98CB00?style=flat-square&logo=github&logoColor=161A13)](https://github.com/notsons-git/PlayPick) [Лаунчер и рулетка для выбора игры](https://github.com/notsons-git/PlayPick) |
+| **Hardware Architecture** | [![Hardware Architecture](https://img.shields.io/badge/HARDWARE_ARCHITECTURE-64748B?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/Hardware_architecture) [Конспекты и учебные работы](https://github.com/notsons-git/Hardware_architecture) |
+| **NotAconverter** | [![NotAconverter](https://img.shields.io/badge/NOTACONVERTER-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/notaconverter) [Конвертер файловых форматов](https://github.com/notsons-git/notaconverter) |
+| **Сайт о «Менталисте»** | [![MENTALIST_SITE](https://img.shields.io/badge/MENTALIST_SITE-0D9488?style=flat-square&logo=github&logoColor=white)](https://notsons-git.github.io/my-site/) [Фан-сайт по мотивам сериала](https://notsons-git.github.io/my-site/) |
+| **Печь & Искра** | [![ПЕЧЬ_И_ИСКРА](https://img.shields.io/badge/ПЕЧЬ_И_ИСКРА-F59E0B?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/my-web-site) [Сайт-визитка пиццерии](https://github.com/notsons-git/my-web-site) |
 
 ## 🎨 Единый стиль оформления
 
