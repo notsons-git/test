@@ -30,8 +30,8 @@
 
 <div align="center">
 
-[![BASH PRACTICALS](https://img.shields.io/badge/BASH-8_TASKS-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=161A13)](./bash-practicals/README.md)
-[![DOCKER PRACTICALS](https://img.shields.io/badge/DOCKER-2_LABS-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13)](./docker-tasks/README.md)
+<a href="./bash-practicals/README.md"><img src="https://img.shields.io/badge/BASH-8_TASKS-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=161A13" alt="BASH PRACTICALS"></a>
+<a href="./docker-tasks/README.md"><img src="https://img.shields.io/badge/DOCKER-2_LABS-2496ED?style=for-the-badge&logo=docker&logoColor=white&labelColor=161A13" alt="DOCKER PRACTICALS"></a>
 
 </div>
 
