@@ -21,20 +21,24 @@
 
 Проверь, что Docker Desktop запущен, а интеграция с Ubuntu включена в **Settings → Resources → WSL Integration**.
 
-    docker version
-    docker info
+```bash
+docker version
+docker info
+```
 
 <details>
 <summary><strong>Структура папок</strong></summary>
 
-    docker-tasks/
+```text
+docker-tasks/
+├── README.md
+├── Nginx/
+│   ├── README.md
+│   └── img/
+└── WelcomeToDocker/
     ├── README.md
-    ├── Nginx/
-    │   ├── README.md
-    │   └── img/
-    └── WelcomeToDocker/
-        ├── README.md
-        └── img/
+    └── img/
+```
 
 В каждом каталоге <code>img/</code> лежат скриншоты соответствующей работы.
 
