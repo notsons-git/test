@@ -41,7 +41,7 @@
 | **Hardware Architecture** | [![Hardware Architecture](https://img.shields.io/badge/HARDWARE_ARCHITECTURE-64748B?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/Hardware_architecture) [Конспекты и учебные работы](https://github.com/notsons-git/Hardware_architecture) |
 | **NotAconverter** | [![NotAconverter](https://img.shields.io/badge/NOTACONVERTER-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/notaconverter) [Конвертер файловых форматов](https://github.com/notsons-git/notaconverter) |
 | **Сайт о «Менталисте»** | [![MENTALIST_SITE](https://img.shields.io/badge/MENTALIST_SITE-0D9488?style=flat-square&logo=github&logoColor=white)](https://notsons-git.github.io/my-site/) [Фан-сайт по мотивам сериала](https://notsons-git.github.io/my-site/) |
-| **Печь & Искра** | [![ПЕЧЬ_И_ИСКРА](https://img.shields.io/badge/ПЕЧЬ_И_ИСКРА-F59E0B?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/my-web-site) [Сайт-визитка пиццерии](https://github.com/notsons-git/my-web-site) |
+| **Печь & Искра** | [![ПЕЧЬ_И_ИСКРА](https://img.shields.io/badge/PECH_AND_ISKRA-F59E0B?style=flat-square&logo=github&logoColor=white)](https://github.com/notsons-git/my-web-site) [Сайт-визитка пиццерии](https://github.com/notsons-git/my-web-site) |
 
 ## 🎨 Единый стиль оформления
 
