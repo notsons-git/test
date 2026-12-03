@@ -14,7 +14,7 @@
 
 ## Учебные материалы
 
-[![REFERENCE](https://img.shields.io/badge/REFERENCE-98CB00?style=flat-square&labelColor=161A13)](#учебные-материалы) Краткие конспекты и справочные материалы по инструментам и технологиям.
+![REFERENCE](https://img.shields.io/badge/REFERENCE-98CB00?style=flat-square&labelColor=161A13) Краткие конспекты и справочные материалы по инструментам и технологиям.
 
 | Тема | Быстрый переход |
 |:--|:--|
@@ -28,7 +28,7 @@
 
 ## Практические работы
 
-[![HANDS ON](https://img.shields.io/badge/HANDS_ON-98CB00?style=flat-square&labelColor=161A13)](#практические-работы) Задания и лабораторные с командами, результатами и скриншотами выполнения.
+![HANDS ON](https://img.shields.io/badge/HANDS_ON-98CB00?style=flat-square&labelColor=161A13) Задания и лабораторные с командами, результатами и скриншотами выполнения.
 
 | Работа | Быстрый переход |
 |:--|:--|
@@ -37,7 +37,7 @@
 
 ## Проекты
 
-[![PROJECTS](https://img.shields.io/badge/PROJECTS-98CB00?style=flat-square&labelColor=161A13)](#проекты) Учебные и собственные разработки — от исходного кода до готовых сайтов.
+![PROJECTS](https://img.shields.io/badge/PROJECTS-98CB00?style=flat-square&labelColor=161A13) Учебные и собственные разработки — от исходного кода до готовых сайтов.
 
 | Проект | Быстрый переход |
 |:--|:--|
