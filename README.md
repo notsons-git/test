@@ -8,8 +8,6 @@
 [![02 PRACTICE](https://img.shields.io/badge/02_PRACTICE-98CB00?style=for-the-badge&labelColor=161A13)](#практические-работы)
 [![03 PROJECTS](https://img.shields.io/badge/03_PROJECTS-98CB00?style=for-the-badge&labelColor=161A13)](#проекты)
 
-[Правила оформления](./docs/README_STYLE.md)
-
 </div>
 
 ## Учебные материалы
@@ -69,6 +67,6 @@ test/
 
 <div align="center">
 
-<sub>Учебные материалы · <a href="https://github.com/notsons-git/test/commits/main">История изменений</a></sub>
+<sub>Учебные материалы · <a href="./docs/README_STYLE.md">Правила оформления</a></sub>
 
 </div>
