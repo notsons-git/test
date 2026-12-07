@@ -17,6 +17,8 @@
 | 03 | [Apache](./Apache/README.md) | Запуск веб-сервера и изменение стартовой страницы |
 | 04 | [Adminer](./Adminer/README.md) | Запуск Adminer и PostgreSQL, работа с базой данных |
 | 05 | [ALT Linux](./AltInDocker/README.md) | Запуск Linux-контейнера и работа с Fastfetch |
+| 06 | [Статический сайт на Apache](./ApacheStaticSite/README.md) | Публикация HTML-сайта через bind mount |
+| 07 | [Doom / Freedoom](./Doom/README.md) | Запуск графического приложения и подключение через браузер |
 
 > **WIP = Work In Progress** — остальные лабораторные находятся в работе и не включены в список готовых.
 

@@ -8,13 +8,13 @@
 
 </div>
 
-**Цель:** запустить cAdvisor и посмотреть метрики Docker-контейнеров.
-
-> Команда ниже рассчитана на Linux/WSL 2 с Docker Engine. На Docker Desktop для Windows часть системных метрик может быть недоступна или отличаться.
+**Цель:** запустить cAdvisor и изучить веб-интерфейс мониторинга Docker-контейнеров.
 
 ## 1. Запуск cAdvisor
 
-```bash
+Команда запуска выполнена в Ubuntu (WSL):
+
+~~~bash
 docker run -d --name=cadvisor -p 8085:8080 \
   --volume=/:/rootfs:ro \
   --volume=/var/run:/var/run:ro \
@@ -24,34 +24,40 @@ docker run -d --name=cadvisor -p 8085:8080 \
   --privileged \
   gcr.io/cadvisor/cadvisor:v0.49.1
 docker ps
-# Скриншот: cadvisor-run.png — запущенный контейнер cAdvisor
-```
+# Скриншот: cadvisor-run.png — контейнер cAdvisor запущен
+~~~
+
+![Запущенный контейнер cAdvisor](img/cadvisor-run.png)
 
 ## 2. Открытие панели мониторинга
 
-Открой **http://localhost:8085/**. В интерфейсе найди список контейнеров и открой сведения о работающем контейнере.
+Веб-интерфейс доступен по адресу **http://localhost:8085/**.
 
-<!-- Скриншот: img/cadvisor-dashboard.png — главная страница cAdvisor -->
-
-<!-- Скриншот: img/cadvisor-metrics.png — графики использования ресурсов контейнером -->
+![Главная страница cAdvisor](img/site-screenshot.png)
 
 ## 3. Проверка логов
 
-```bash
+~~~bash
 docker logs --tail 50 cadvisor
 # Скриншот: cadvisor-logs.png — последние сообщения cAdvisor
-```
+~~~
+
+![Журнал контейнера cAdvisor](img/cadvisor-logs.png)
 
 ## 4. Завершение
 
-```bash
+Контейнер остановлен и удалён:
+
+~~~bash
 docker stop cadvisor
 docker rm cadvisor
 # Скриншот: cleanup.png — контейнер cAdvisor удалён
-```
+~~~
+
+![Остановка и удаление контейнера](img/cleanup.png)
 
 ## Результат
 
-Запущен cAdvisor, открыт веб-интерфейс и просмотрены доступные метрики контейнеров.
+Контейнер cAdvisor запущен, веб-интерфейс открыт, журналы проверены. В текущем наборе снимков не зафиксирован просмотр подробных графиков метрик отдельного контейнера, поэтому отчёт остаётся незавершённым.
 
 [← Ко всем Docker-практическим работам](../README.md)

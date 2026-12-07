@@ -20,6 +20,8 @@ docker network ls
 # Скриншот: network-create.png — созданная сеть adminer-net
 ~~~
 
+![Созданная сеть adminer-net](img/network-create.png)
+
 ## 2. Запуск PostgreSQL
 
 ~~~bash
@@ -32,6 +34,8 @@ docker ps
 # Скриншот: postgres-run.png — работающий контейнер базы данных
 ~~~
 
+![Запущенный контейнер PostgreSQL](img/postgres-run.png)
+
 ## 3. Запуск Adminer
 
 ~~~bash
@@ -40,15 +44,17 @@ docker ps
 # Скриншот: adminer-run.png — оба контейнера запущены
 ~~~
 
+![Запущенные контейнеры Adminer и PostgreSQL](img/adminer-run.png)
+
 Веб-интерфейс Adminer доступен по адресу **http://localhost:8083/**. Параметры подключения к PostgreSQL:
 
 | Поле | Значение |
 |---|---|
 | Система | PostgreSQL |
-| Сервер | `adminer-db` |
-| Пользователь | `student` |
-| Пароль | `studentpass` |
-| База данных | `labdb` |
+| Сервер | <code>adminer-db</code> |
+| Пользователь | <code>student</code> |
+| Пароль | <code>studentpass</code> |
+| База данных | <code>labdb</code> |
 
 ## 4. Создание и проверка таблицы
 
@@ -58,7 +64,7 @@ docker ps
 docker exec -it adminer-db psql -U student -d labdb
 ~~~
 
-SQL-запросы, выполненные в `psql`:
+SQL-запросы, выполненные в <code>psql</code>:
 
 ~~~sql
 CREATE TABLE notes (
@@ -72,7 +78,9 @@ SELECT * FROM notes;
 -- Скриншот: Create-table.png — таблица notes и добавленная запись
 ~~~
 
-Результат запроса — одна запись с текстом `Adminer is connected`. Выход из клиента PostgreSQL:
+![Создание таблицы и проверка записи](img/Create-table.png)
+
+Результат запроса — одна запись с текстом <code>Adminer is connected</code>. Выход из клиента PostgreSQL:
 
 ~~~sql
 \q
@@ -89,8 +97,10 @@ docker network rm adminer-net
 # Скриншот: cleanup.png — контейнеры и сеть удалены
 ~~~
 
+![Остановка и удаление контейнеров и сети](img/cleanup.png)
+
 ## Результат
 
-Создана отдельная Docker-сеть, запущены PostgreSQL и Adminer. В базе данных создана таблица `notes` и добавлена тестовая запись. После проверки удалены созданные контейнеры и сеть.
+Создана отдельная Docker-сеть, запущены PostgreSQL и Adminer. В базе данных создана таблица <code>notes</code> и добавлена тестовая запись. После проверки удалены созданные контейнеры и сеть.
 
 [← Ко всем Docker-практическим работам](../README.md)
