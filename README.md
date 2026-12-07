@@ -31,7 +31,7 @@
 | Работа | Быстрый переход |
 |:--|:--|
 | **Bash** | [8 заданий и скрипты](./bash-practicals/README.md) |
-| **Docker** | [Все лабораторные](./docker-tasks/README.md) · [Nginx](./docker-tasks/Nginx/README.md) · [Welcome to Docker](./docker-tasks/WelcomeToDocker/README.md) · [Apache](./docker-tasks/Apache/README.md) · [Adminer](./docker-tasks/Adminer/README.md) · [ALT Linux](./docker-tasks/AltInDocker/README.md) · [Статический сайт на Apache](./docker-tasks/ApacheStaticSite/README.md) · [Doom / Freedoom](./docker-tasks/Doom/README.md) · [cAdvisor](./docker-tasks/cAdvisor/README.md) · [Файловый обменник](./docker-tasks/FileServer/README.md) · [HTTP-сервер файлов](./docker-tasks/HTTPserverFiles/README.md) · [Jira](./docker-tasks/Jira/README.md) · [LibreDB Studio](./docker-tasks/LibreDBStudio/README.md) · [Metasploitable2](./docker-tasks/Metasploitable2/README.md) |
+| **Docker** | [Все лабораторные](./docker-tasks/README.md) · [MongoDB](./docker-tasks/MongoDB/README.md) · [Nginx](./docker-tasks/Nginx/README.md) · [Welcome to Docker](./docker-tasks/WelcomeToDocker/README.md) · [Apache](./docker-tasks/Apache/README.md) · [Adminer](./docker-tasks/Adminer/README.md) · [ALT Linux](./docker-tasks/AltInDocker/README.md) · [Статический сайт на Apache](./docker-tasks/ApacheStaticSite/README.md) · [Doom / Freedoom](./docker-tasks/Doom/README.md) · [cAdvisor](./docker-tasks/cAdvisor/README.md) · [Файловый обменник](./docker-tasks/FileServer/README.md) · [HTTP-сервер файлов](./docker-tasks/HTTPserverFiles/README.md) · [Jira](./docker-tasks/Jira/README.md) · [LibreDB Studio](./docker-tasks/LibreDBStudio/README.md) · [Metasploitable2](./docker-tasks/Metasploitable2/README.md) |
 
 ## Проекты
 
