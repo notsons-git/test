@@ -10,33 +10,33 @@
 
 **Цель:** запустить Apache HTTP Server в контейнере, открыть страницу в браузере и изменить её содержимое.
 
-Команды выполняются в Ubuntu (WSL). Используется официальный образ `httpd`.
+Команды Docker выполняются в PowerShell.
 
 ## 1. Проверка Docker
 
-```bash
+```powershell
 docker version
 docker ps -a
-# Скриншот: docker-check.png — версия Docker и список контейнеров
 ```
+
+![Проверка Docker и списка контейнеров](img/docker-check.png)
 
 ## 2. Запуск Apache
 
-```bash
+```powershell
 docker run -d --name my-apache -p 8081:80 httpd:2.4
 docker ps
-# Скриншот: apache-run.png — запущенный контейнер my-apache
 ```
 
-Открой **http://localhost:8081/**. Должна появиться стандартная страница Apache.
+![Запущенный контейнер Apache](img/apache-run.png)
 
-<!-- После выполнения: скриншот img/apache-page.png — стартовая страница Apache в браузере -->
+Открой **http://localhost:8081/**. Должна появиться стандартная стартовая страница Apache.
 
 ## 3. Изменение страницы
 
 Войди в контейнер:
 
-```bash
+```powershell
 docker exec -it my-apache bash
 ```
 
@@ -71,27 +71,31 @@ exit
 
 Обнови **http://localhost:8081/**.
 
-<!-- Скриншот: img/apache-edited.png — изменённая страница в браузере -->
+![Изменённая стартовая страница Apache](img/Itworksupdated.png)
 
 ## 4. Проверка и завершение
 
-```bash
+```powershell
 docker logs my-apache
 docker inspect my-apache
-# Скриншот: apache-check.png — сведения о контейнере и логи
 ```
 
-```bash
+![Проверка контейнера и его логов](img/apache-check.png)
+
+Останови и удали контейнер:
+
+```powershell
 docker stop my-apache
 docker rm my-apache
 docker ps -a
-# Скриншот: apache-cleanup.png — контейнер удалён
 ```
+
+![Контейнер Apache остановлен и удалён](img/apache-cleanup.png)
 
 Образ можно оставить для следующих работ.
 
 ## Результат
 
-Запущен Apache в Docker, проверена стандартная страница, содержимое сайта изменено изнутри контейнера. Контейнер остановлен и удалён.
+Запущен Apache в Docker, проверена стартовая страница, содержимое сайта изменено изнутри контейнера. Контейнер остановлен и удалён.
 
 [← Ко всем Docker-практическим работам](../README.md) · [Наверх](#apache-в-docker)
