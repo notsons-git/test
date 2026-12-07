@@ -21,10 +21,10 @@ docker network ls
 ## 2. Запуск PostgreSQL
 
 ```bash
-docker run -d --name adminer-db --network adminer-net \
-  -e POSTGRES_USER=student \
-  -e POSTGRES_PASSWORD=studentpass \
-  -e POSTGRES_DB=labdb \
+docker run -d --name adminer-db --network adminer-net `
+  -e POSTGRES_USER=student `
+  -e POSTGRES_PASSWORD=studentpass `
+  -e POSTGRES_DB=labdb `
   postgres:16-alpine
 docker ps
 # Скриншот: postgres-run.png — работающий контейнер базы данных
