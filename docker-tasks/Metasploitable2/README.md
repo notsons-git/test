@@ -34,7 +34,7 @@ docker network ls
 
 ```bash
 docker run --name metasploitable2 -it --network metasploitable-lab \
-  tleemc/metasploitable2:latest sh -c "/bin/services.sh && bash"
+  tleemcjr/metasploitable2:latest sh -c "/bin/services.sh && bash"
 ```
 
 Если Docker сообщает, что образ не найден, проверь точное имя загруженного образа командой `docker images` и используй тег из результата загрузки. В исходной инструкции используется репозиторий `tleemcjr/metasploitable2`.
