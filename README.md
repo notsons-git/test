@@ -26,7 +26,7 @@
 
 ## Практические работы
 
-![HANDS ON](https://img.shields.io/badge/HANDS_ON-98CB00?style=flat-square&labelColor=161A13) Задания и лабораторные с командами, результатами и скриншотами выполнения.
+![HANDS ON](https://img.shields.io/badge/HANDS_ON-98CB00?style=flat-square&labelColor=161A13) Лабораторные работы и отчёты с командами и результатами выполнения.
 
 | Работа | Быстрый переход |
 |:--|:--|
@@ -48,7 +48,7 @@
 <details>
 <summary><strong>Как устроен репозиторий</strong></summary>
 
-```text
+~~~text
 test/
 ├── Bash.md
 ├── Linux/
@@ -61,7 +61,7 @@ test/
 ├── docs/
 │   └── README_STYLE.md
 └── README.md
-```
+~~~
 
 </details>
 

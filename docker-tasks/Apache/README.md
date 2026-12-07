@@ -8,48 +8,48 @@
 
 </div>
 
-**Цель:** запустить Apache HTTP Server в контейнере, открыть страницу в браузере и изменить её содержимое.
+**Цель:** запуск Apache HTTP Server в контейнере, проверка стартовой страницы и изменение её содержимого.
 
-Команды Docker выполняются в PowerShell.
+Команды Docker выполнялись из Ubuntu (WSL). Для веб-сервера использовался образ `httpd:2.4`.
 
 ## 1. Проверка Docker
 
-```powershell
+~~~bash
 docker version
 docker ps -a
-```
+~~~
 
 ![Проверка Docker и списка контейнеров](img/docker-check.png)
 
 ## 2. Запуск Apache
 
-```powershell
+~~~bash
 docker run -d --name my-apache -p 8081:80 httpd:2.4
 docker ps
-```
+~~~
 
 ![Запущенный контейнер Apache](img/apache-run.png)
 
-Открой **http://localhost:8081/**. Должна появиться стандартная стартовая страница Apache.
+Стандартная стартовая страница Apache доступна по адресу **http://localhost:8081/**.
 
 ## 3. Изменение страницы
 
-Войди в контейнер:
+В контейнере открыт командный интерпретатор Bash:
 
-```powershell
+~~~bash
 docker exec -it my-apache bash
-```
+~~~
 
-Установи редактор и открой файл страницы:
+В контейнер установлен редактор micro, после чего открыт файл стартовой страницы:
 
-```bash
+~~~bash
 apt update && apt install -y micro
 micro /usr/local/apache2/htdocs/index.html
-```
+~~~
 
-Замени содержимое на простой HTML:
+В файле `/usr/local/apache2/htdocs/index.html` размещена следующая HTML-страница:
 
-```html
+~~~html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -61,41 +61,41 @@ micro /usr/local/apache2/htdocs/index.html
   <p>Страница работает внутри Docker-контейнера.</p>
 </body>
 </html>
-```
+~~~
 
-Сохрани файл (**Ctrl+S**) и выйди из редактора (**Ctrl+Q**), затем выполни:
+После изменения файла командная оболочка контейнера завершена:
 
-```bash
+~~~bash
 exit
-```
+~~~
 
-Обнови **http://localhost:8081/**.
+Обновлённая страница доступна по адресу **http://localhost:8081/**.
 
 ![Изменённая стартовая страница Apache](img/Itworksupdated.png)
 
 ## 4. Проверка и завершение
 
-```powershell
+Состояние контейнера и журналы:
+
+~~~bash
 docker logs my-apache
 docker inspect my-apache
-```
+~~~
 
 ![Проверка контейнера и его логов](img/apache-check.png)
 
-Останови и удали контейнер:
+Контейнер остановлен и удалён:
 
-```powershell
+~~~bash
 docker stop my-apache
 docker rm my-apache
 docker ps -a
-```
+~~~
 
 ![Контейнер Apache остановлен и удалён](img/apache-cleanup.png)
 
-Образ можно оставить для следующих работ.
-
 ## Результат
 
-Запущен Apache в Docker, проверена стартовая страница, содержимое сайта изменено изнутри контейнера. Контейнер остановлен и удалён.
+Запущен Apache в Docker, проверена стандартная стартовая страница, содержимое сайта изменено изнутри контейнера. После проверки контейнер остановлен и удалён.
 
 [← Ко всем Docker-практическим работам](../README.md) · [Наверх](#apache-в-docker)
