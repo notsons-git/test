@@ -4,7 +4,7 @@
 
 # Docker — практические работы
 
-**24 лабораторные · Ubuntu (WSL) · результаты выполнения**
+**26 лабораторных · Ubuntu (WSL) · результаты выполнения**
 
 </div>
 
@@ -26,6 +26,8 @@
 | 12 | [LibreDB Studio](./LibreDBStudio/README.md) | Запуск веб-приложения и просмотр административной панели |
 | 13 | [Metasploitable2](./Metasploitable2/README.md) | Изолированный запуск учебной системы и проверка сведений об ОС |
 | 14 | [MongoDB](./MongoDB/README.md) | Запуск NoSQL-базы данных и выполнение CRUD-операций через mongosh |
+| 15 | [MySQL](./MySQL/README.md) | Запуск MySQL, создание таблицы и выполнение SQL-запросов |
+| 16 | [Node.js](./Nodejs/README.md) | Запуск Node.js, работа в REPL и выполнение JavaScript-команды |
 
 > **WIP = Work In Progress** — остальные лабораторные находятся в работе и не включены в список готовых.
 
