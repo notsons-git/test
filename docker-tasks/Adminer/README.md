@@ -56,6 +56,8 @@ docker ps
 | Пароль | <code>studentpass</code> |
 | База данных | <code>labdb</code> |
 
+![Форма входа Adminer с параметрами подключения](img/login.png)
+
 ## 4. Создание и проверка таблицы
 
 Подключение к базе данных через клиент PostgreSQL:
@@ -79,6 +81,10 @@ SELECT * FROM notes;
 ~~~
 
 ![Создание таблицы и проверка записи](img/Create-table.png)
+
+В интерфейсе Adminer созданная таблица <code>notes</code> отображается в схеме <code>public</code>.
+
+![Таблица notes в схеме public](img/schema.png)
 
 Результат запроса — одна запись с текстом <code>Adminer is connected</code>. Выход из клиента PostgreSQL:
 
