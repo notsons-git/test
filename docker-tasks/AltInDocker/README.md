@@ -12,17 +12,18 @@
 
 ## 1. Загрузка образа
 
-Выполни:
+В PowerShell выполни:
 
-```bash
+```powershell
 docker pull alt:sisyphus
 docker images
-# Скриншот: alt-image.png — загруженный образ alt:sisyphus
 ```
+
+![Загруженный образ ALT Linux](img/alt-image.png)
 
 ## 2. Запуск контейнера
 
-```bash
+```powershell
 docker run -it --rm --name alt alt:sisyphus /bin/bash
 ```
 
@@ -35,19 +36,30 @@ docker run -it --rm --name alt alt:sisyphus /bin/bash
 ```bash
 cat /etc/os-release
 uname -a
-pwd
-ls -la
-# Скриншот: alt-system.png — информация о дистрибутиве и файловой системе
 ```
 
-Установи Fastfetch:
+![Информация о дистрибутиве и ядре](img/alt-system1.png)
+
+Затем проверь текущую директорию и содержимое файловой системы:
+
+```bash
+pwd
+ls -la
+```
+
+![Текущая директория и список файлов](img/alt-system2.png)
+
+## 4. Установка и запуск Fastfetch
+
+Внутри контейнера:
 
 ```bash
 apt-get update
 apt-get install -y fastfetch
 fastfetch
-# Скриншот: alt-fastfetch.png — результат запуска Fastfetch
 ```
+
+![Результат запуска Fastfetch](img/alt-fastfetch.png)
 
 Выйди из контейнера:
 
