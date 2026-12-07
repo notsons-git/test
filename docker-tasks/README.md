@@ -20,6 +20,11 @@
 | 06 | [Статический сайт на Apache](./ApacheStaticSite/README.md) | Публикация HTML-сайта через bind mount |
 | 07 | [Doom / Freedoom](./Doom/README.md) | Запуск графического приложения и подключение через браузер |
 | 08 | [cAdvisor](./cAdvisor/README.md) | Запуск панели мониторинга контейнеров и проверка журналов |
+| 09 | [Файловый обменник](./FileServer/README.md) | Раздача локальных файлов через Apache |
+| 10 | [HTTP-сервер файлов](./HTTPserverFiles/README.md) | Публикация файлов через Nginx и проверка HTTP |
+| 11 | [Jira](./Jira/README.md) | Запуск Jira и открытие мастера первоначальной настройки |
+| 12 | [LibreDB Studio](./LibreDBStudio/README.md) | Запуск веб-приложения и просмотр административной панели |
+| 13 | [Metasploitable2](./Metasploitable2/README.md) | Изолированный запуск учебной системы и проверка сведений об ОС |
 
 > **WIP = Work In Progress** — остальные лабораторные находятся в работе и не включены в список готовых.
 
