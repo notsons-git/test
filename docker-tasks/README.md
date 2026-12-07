@@ -8,7 +8,7 @@
 
 </div>
 
-## Выбрать лабораторную
+## Готовые лабораторные
 
 | № | Практическая работа | Что выполняется |
 |---:|:--|:--|
@@ -17,26 +17,8 @@
 | 03 | [Apache](./Apache/README.md) | Веб-сервер и изменение стартовой страницы |
 | 04 | [Adminer](./Adminer/README.md) | Веб-интерфейс и подключение PostgreSQL |
 | 05 | [ALT Linux](./AltInDocker/README.md) | Linux-контейнер и Fastfetch |
-| 06 | [Apache + Static Site](./ApacheStaticSite_WIP/README.md) | Статический сайт из локальной папки |
-| 07 | [Metasploitable2](./Metasploitable2_WIP/README.md) | Изолированный запуск учебного образа |
-| 08 | [PostgreSQL](./PostgreSQL_WIP/README.md) | СУБД, psql и SQL-запросы |
-| 09 | [Redis](./Redis_WIP/README.md) | Redis CLI и операции с ключами |
-| 10 | [Ubuntu](./Ubuntu_WIP/README.md) | Linux-контейнер и Fastfetch |
-| 11 | [Python](./Python_WIP/README.md) | Запуск Python-скрипта |
-| 12 | [Node.js](./Nodejs_WIP/README.md) | Node.js REPL и JavaScript |
-| 13 | [MySQL](./MySQL_WIP/README.md) | СУБД и SQL-запросы |
-| 14 | [MongoDB](./MongoDB_WIP/README.md) | NoSQL и CRUD-операции |
-| 15 | [Portainer](./Portainer_WIP/README.md) | Веб-панель управления Docker |
-| 16 | [HTTP-сервер](./HTTPserverFiles_WIP/README.md) | Раздача файлов через Nginx |
-| 17 | [cAdvisor](./cAdvisor_WIP/README.md) | Мониторинг контейнеров |
-| 18 | [Speedtest](./Speedtest_WIP/README.md) | Веб-тест скорости интернета |
-| 19 | [Файловый обменник](./FileServer_WIP/README.md) | Раздача файлов через Apache |
-| 20 | [Jira](./Jira_WIP/README.md) | Запуск Jira Software |
-| 21 | [Ollama + Open WebUI](./Ollama_WIP/README.md) | Локальная языковая модель и веб-интерфейс |
-| 22 | [LibreDB Studio](./LibreDBStudio_WIP/README.md) | Веб-интерфейс для работы с БД |
-| 23 | [Doom / Freedoom](./Doom_WIP/README.md) | Графическое приложение в контейнере |
 
-> **WIP = Work In Progress** — работа ещё не завершена. Папки без этой отметки содержат уже добавленные скриншоты и оформленные результаты.
+> **WIP = Work In Progress** — остальные лабораторные пока находятся в работе и в навигацию готовых работ не включены.
 
 ## Подготовка
 
