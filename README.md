@@ -31,7 +31,7 @@
 | Работа | Быстрый переход |
 |:--|:--|
 | **Bash** | [8 заданий и скрипты](./bash-practicals/README.md) |
-| **Docker** | [Все лабораторные](./docker-tasks/README.md) · [Nginx](./docker-tasks/Nginx/README.md) · [Welcome to Docker](./docker-tasks/WelcomeToDocker/README.md) · [Apache](./docker-tasks/Apache/README.md) · [Adminer](./docker-tasks/Adminer/README.md) · [ALT Linux](./docker-tasks/AltInDocker/README.md) · [Статический сайт на Apache](./docker-tasks/ApacheStaticSite/README.md) · [Doom / Freedoom](./docker-tasks/Doom/README.md) |
+| **Docker** | [Все лабораторные](./docker-tasks/README.md) · [Nginx](./docker-tasks/Nginx/README.md) · [Welcome to Docker](./docker-tasks/WelcomeToDocker/README.md) · [Apache](./docker-tasks/Apache/README.md) · [Adminer](./docker-tasks/Adminer/README.md) · [ALT Linux](./docker-tasks/AltInDocker/README.md) · [Статический сайт на Apache](./docker-tasks/ApacheStaticSite/README.md) · [Doom / Freedoom](./docker-tasks/Doom/README.md) · [cAdvisor](./docker-tasks/cAdvisor/README.md) |
 
 ## Проекты
 

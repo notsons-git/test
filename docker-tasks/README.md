@@ -19,6 +19,7 @@
 | 05 | [ALT Linux](./AltInDocker/README.md) | Запуск Linux-контейнера и работа с Fastfetch |
 | 06 | [Статический сайт на Apache](./ApacheStaticSite/README.md) | Публикация HTML-сайта через bind mount |
 | 07 | [Doom / Freedoom](./Doom/README.md) | Запуск графического приложения и подключение через браузер |
+| 08 | [cAdvisor](./cAdvisor/README.md) | Запуск панели мониторинга контейнеров и проверка журналов |
 
 > **WIP = Work In Progress** — остальные лабораторные находятся в работе и не включены в список готовых.
 
