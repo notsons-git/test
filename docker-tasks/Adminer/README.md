@@ -12,31 +12,44 @@
 
 ## 1. Создание сети
 
-```bash
+В PowerShell:
+
+```powershell
 docker network create adminer-net
 docker network ls
-# Скриншот: network-create.png — созданная сеть adminer-net
 ```
+
+<details>
+<summary>Скриншот — созданная сеть</summary>
+
+![Созданная сеть adminer-net](img/network-create.png)
+
+</details>
 
 ## 2. Запуск PostgreSQL
 
-```bash
+Команды рассчитаны на PowerShell: для переноса строк используется обратная кавычка.
+
+```powershell
 docker run -d --name adminer-db --network adminer-net `
   -e POSTGRES_USER=student `
   -e POSTGRES_PASSWORD=studentpass `
   -e POSTGRES_DB=labdb `
   postgres:16-alpine
+
 docker ps
-# Скриншот: postgres-run.png — работающий контейнер базы данных
 ```
+
+![Запущенный контейнер PostgreSQL](img/postgres-run.png)
 
 ## 3. Запуск Adminer
 
-```bash
+```powershell
 docker run -d --name adminer --network adminer-net -p 8083:8080 adminer:latest
 docker ps
-# Скриншот: adminer-run.png — оба контейнера запущены
 ```
+
+![Запущенные контейнеры PostgreSQL и Adminer](img/adminer-run.png)
 
 Открой **http://localhost:8083/**. В форме входа укажи:
 
@@ -48,34 +61,47 @@ docker ps
 | Пароль | `studentpass` |
 | База данных | `labdb` |
 
-<!-- Скриншот: img/adminer-login.png — заполненная форма входа (без отображения пароля, если возможно) -->
+После входа откроется интерфейс базы данных. В этой работе SQL-запросы также были проверены через консоль PostgreSQL.
 
-## 4. Проверка подключения
+## 4. Создание и проверка таблицы
 
-После входа создай таблицу или выполни SQL-запрос:
+Сначала войди в контейнер PostgreSQL:
+
+```powershell
+docker exec -it adminer-db psql -U student -d labdb
+```
+
+Когда появится приглашение `labdb=#`, выполни SQL:
 
 ```sql
 CREATE TABLE notes (
-  id SERIAL PRIMARY KEY,
-  message TEXT NOT NULL
+    id SERIAL PRIMARY KEY,
+    message TEXT NOT NULL
 );
+
 INSERT INTO notes (message) VALUES ('Adminer is connected');
+
 SELECT * FROM notes;
 ```
 
-<!-- Скриншот: img/adminer-table.png — таблица notes с добавленной записью -->
+Ожидаемый результат — одна запись с текстом `Adminer is connected`.
+
+![Создание таблицы и проверка записи](img/Create-table.png)
+
+Выйти из консоли PostgreSQL можно командой `\\q`.
 
 ## 5. Завершение
 
-```bash
+```powershell
 docker stop adminer adminer-db
 docker rm adminer adminer-db
 docker network rm adminer-net
-# Скриншот: cleanup.png — контейнеры и сеть удалены
 ```
+
+![Остановка и удаление контейнеров](img/cleanup.png)
 
 ## Результат
 
-Создана отдельная Docker-сеть, запущены PostgreSQL и Adminer, проверено подключение и выполнение SQL-запроса через браузер.
+Создана отдельная Docker-сеть, запущены PostgreSQL и Adminer, проверено выполнение SQL-запросов и удалены созданные контейнеры.
 
 [← Ко всем Docker-практическим работам](../README.md)
