@@ -19,10 +19,9 @@ docker run -d --name my-mongo -p 27017:27017 \
   -v mongo_data:/data/db \
   mongo:7
 docker ps
-# Скриншот: mongo-run.png — запущенный контейнер MongoDB
+```
 
 ![Запущенный контейнер MongoDB](img/mongo-run.png)
-```
 
 ## 2. Подключение через mongosh
 
@@ -41,13 +40,9 @@ db.users.find({ age: { $gte: 21 } })
 db.users.deleteOne({ name: "Alex" })
 db.users.find()
 show collections
-// Скриншот: mongo-crud.png — создание, поиск, изменение и удаление документа
 ```
 
 ![CRUD-операции в MongoDB](img/mongo-crud.png)
-
-```javascript
-```
 
 Выйди командой `exit`.
 
@@ -56,10 +51,9 @@ show collections
 ```bash
 docker stop my-mongo
 docker rm my-mongo
-# Скриншот: mongo-cleanup.png — контейнер удалён
+```
 
 ![Остановка и удаление контейнера](img/mongo-cleanup.png)
-```
 
 Том `mongo_data` оставлен для сохранения базы.
 
