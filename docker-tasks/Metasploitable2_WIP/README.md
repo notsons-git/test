@@ -30,25 +30,25 @@ docker network ls
 
 ## 3. Запуск контейнера
 
-Запусти контейнер в интерактивном режиме, не публикуя его порты:
+Контейнер запускается в интерактивном режиме без публикации портов:
 
 ```bash
 docker run --name metasploitable2 -it --network metasploitable-lab \
   tleemcjr/metasploitable2:latest sh -c "/bin/services.sh && bash"
 ```
 
-Если Docker сообщает, что образ не найден, проверь точное имя загруженного образа командой `docker images` и используй тег из результата загрузки. В исходной инструкции используется репозиторий `tleemcjr/metasploitable2`.
-
 ## 4. Проверка контейнера
 
-В открывшейся оболочке выполни:
+В образе Metasploitable2 используется старая система, поэтому файла `/etc/os-release` может не быть. Версию системы можно посмотреть через `/etc/issue`.
 
 ```bash
-cat /etc/os-release
+cat /etc/issue
 uname -a
 exit
-# Скриншот: container-system.png — информация об ОС и выход из контейнера
+# Скриншот: container-system.png — идентификатор Metasploitable2 и сведения о системе
 ```
+
+![Информация о системе Metasploitable2](img/container-system.png)
 
 ## 5. Завершение работы
 

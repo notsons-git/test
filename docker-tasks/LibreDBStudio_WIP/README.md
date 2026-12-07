@@ -35,7 +35,9 @@ docker logs --tail 80 libredb-studio
 
 <!-- Скриншот: img/libredb-login.png — форма входа LibreDB Studio -->
 
-<!-- Скриншот: img/libredb-dashboard.png — главная страница после входа -->
+После авторизации откроется административная панель приложения.
+
+![Главная административная панель LibreDB Studio](img/admindashboard.png)
 
 ## 3. Завершение
 
@@ -47,6 +49,6 @@ docker rm libredb-studio
 
 ## Результат
 
-LibreDB Studio запущена в Docker, проверены журналы приложения и доступность веб-интерфейса.
+LibreDB Studio запущена в Docker, проверены журналы приложения, выполнен вход и открыта административная панель веб-интерфейса.
 
 [← Ко всем Docker-практическим работам](../README.md)

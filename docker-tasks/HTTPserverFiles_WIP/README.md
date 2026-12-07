@@ -38,7 +38,7 @@ curl http://localhost:8082/test.txt
 
 Открой также **http://localhost:8082/test.txt** в браузере.
 
-<!-- Скриншот: img/browser-file.png — содержимое test.txt в браузере -->
+<!-- Скриншот сайта: img/browser-file.png — содержимое test.txt в браузере -->
 
 ## 4. Проверка изменения файла
 
