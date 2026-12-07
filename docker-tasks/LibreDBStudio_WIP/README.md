@@ -22,6 +22,8 @@ docker ps
 # Скриншот: libredb-run.png — контейнер LibreDB Studio запущен
 ```
 
+![Запущенный контейнер LibreDB Studio](img/libredb-run.png)
+
 > Примерные значения переменных нужны для локальной учебной среды. Не используй эти значения как реальные пароли и не публикуй секреты в репозитории.
 
 ## 2. Проверка запуска и вход
@@ -30,6 +32,8 @@ docker ps
 docker logs --tail 80 libredb-studio
 # Скриншот: libredb-logs.png — журнал запуска приложения
 ```
+
+![Журнал запуска LibreDB Studio](img/libredb-logs.png)
 
 Открой **http://localhost:3000/** и войди с указанным при запуске адресом и паролем.
 
@@ -46,6 +50,8 @@ docker stop libredb-studio
 docker rm libredb-studio
 # Скриншот: cleanup.png — контейнер удалён
 ```
+
+![Остановка и удаление контейнера LibreDB Studio](img/cleanup.png)
 
 ## Результат
 

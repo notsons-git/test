@@ -20,6 +20,8 @@ docker images
 # Скриншот: image-pull.png — загруженный образ Metasploitable2
 ```
 
+![Загруженный образ Metasploitable2](img/image-pull.png)
+
 ## 2. Создание изолированной сети
 
 ```bash
@@ -27,6 +29,8 @@ docker network create --internal metasploitable-lab
 docker network ls
 # Скриншот: isolated-network.png — создана внутренняя Docker-сеть
 ```
+
+![Созданная внутренняя Docker-сеть](img/isolated-network.png)
 
 ## 3. Запуск контейнера
 
@@ -58,6 +62,8 @@ docker rm metasploitable2
 docker network rm metasploitable-lab
 # Скриншот: cleanup.png — контейнер и внутренняя сеть удалены
 ```
+
+![Удаление контейнера и внутренней сети](img/cleanup.png)
 
 ## Результат
 
