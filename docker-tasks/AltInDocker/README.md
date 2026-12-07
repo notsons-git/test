@@ -4,36 +4,29 @@
 
 # ALT Linux в Docker
 
-**Загрузка образа · запуск Linux-контейнера · команды оболочки**
+**Загрузка образа · запуск Linux-контейнера · Fastfetch**
 
 </div>
 
 **Цель:** получить образ ALT Linux и изучить базовую информацию о системе внутри контейнера.
 
-> Доступность конкретного тега зависит от опубликованных образов. Если тег из задания не загружается, сначала проверь список тегов в Docker Hub проекта ALT Linux.
+## 1. Загрузка образа
 
-## 1. Поиск образа
-
-```bash
-docker search alt
-# Скриншот: docker-search.png — результаты поиска образов ALT Linux
-```
-
-Для этой работы используется образ `alt:p10`:
+Выполни:
 
 ```bash
-docker pull alt:p10
+docker pull alt:sisyphus
 docker images
-# Скриншот: docker-pull.png — загруженный образ alt:p10
+# Скриншот: alt-image.png — загруженный образ alt:sisyphus
 ```
 
 ## 2. Запуск контейнера
 
 ```bash
-docker run -it --name alt-linux alt:p10 /bin/bash
+docker run -it --rm --name alt alt:sisyphus /bin/bash
 ```
 
-Если оболочка Bash отсутствует, попробуй `/bin/sh`.
+Флаг `--rm` означает, что контейнер автоматически удалится после выхода из него.
 
 ## 3. Изучение системы
 
@@ -44,13 +37,16 @@ cat /etc/os-release
 uname -a
 pwd
 ls -la
-# Скриншот: system-info.png — информация о дистрибутиве и файловой системе
+# Скриншот: alt-system.png — информация о дистрибутиве и файловой системе
 ```
 
-Проверь менеджер пакетов:
+Установи Fastfetch:
 
 ```bash
-apt-get --version
+apt-get update
+apt-get install -y fastfetch
+fastfetch
+# Скриншот: alt-fastfetch.png — результат запуска Fastfetch
 ```
 
 Выйди из контейнера:
@@ -59,17 +55,13 @@ apt-get --version
 exit
 ```
 
-## 4. Проверка и удаление
-
-```bash
-docker ps -a
-docker stop alt-linux
-docker rm alt-linux
-# Скриншот: cleanup.png — контейнер остановлен и удалён
-```
-
 ## Результат
 
-Загружен образ ALT Linux, запущен контейнер, изучены сведения об операционной системе и базовые команды Linux.
+Загружен образ ALT Linux, запущен временный контейнер, изучена информация об операционной системе и установлен Fastfetch.
+
+## Полезные ссылки
+
+- [ALT Linux Official Image на Docker Hub](https://hub.docker.com/_/alt/)
+- [Dockerfile ALT Linux](https://github.com/alt-cloud/docker-brew-alt/blob/p10/x86_64/Dockerfile)
 
 [← Ко всем Docker-практическим работам](../README.md)
