@@ -33,8 +33,9 @@ GET student
 INCR visits
 GET visits
 KEYS *
--- Скриншот: redis-cli.png — ответы Redis на команды PING, SET, GET и INCR
 ```
+
+<!-- Скриншот: img/redis-cli.png — ответы Redis на команды PING, SET, GET и INCR -->
 
 Выйди из Redis CLI:
 
