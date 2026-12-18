@@ -8,60 +8,56 @@
 
 </div>
 
-**Цель:** загрузить и запустить Metasploitable2 как учебный контейнер, изучить его состояние и сведения об операционной системе.
+**Цель:** загрузить и запустить Metasploitable2 как учебный контейнер, изучить состояние контейнера и сведения об операционной системе.
 
-> **Безопасность:** образ намеренно содержит уязвимое ПО. Не публикуй его порты в интернет и не подключай контейнер к рабочим сетям. В этой работе ограничиваемся изолированным запуском и проверкой самого контейнера.
+> **Безопасность:** образ содержит намеренно уязвимое ПО. Порты контейнера не публикуются в интернет; для лабораторной используется внутренняя Docker-сеть без подключения к рабочим сетям. Работа ограничена изолированным запуском и проверкой сведений о системе.
 
 ## 1. Получение образа
 
-```bash
+~~~bash
 docker pull tleemcjr/metasploitable2:latest
 docker images
-# Скриншот: image-pull.png — загруженный образ Metasploitable2
-```
+~~~
 
 ![Загруженный образ Metasploitable2](img/image-pull.png)
 
 ## 2. Создание изолированной сети
 
-```bash
+~~~bash
 docker network create --internal metasploitable-lab
 docker network ls
-# Скриншот: isolated-network.png — создана внутренняя Docker-сеть
-```
+~~~
 
 ![Созданная внутренняя Docker-сеть](img/isolated-network.png)
 
 ## 3. Запуск контейнера
 
-Контейнер запускается в интерактивном режиме без публикации портов:
+Контейнер запущен в интерактивном режиме без публикации портов:
 
-```bash
+~~~bash
 docker run --name metasploitable2 -it --network metasploitable-lab \
   tleemcjr/metasploitable2:latest sh -c "/bin/services.sh && bash"
-```
+~~~
 
 ## 4. Проверка контейнера
 
-В образе Metasploitable2 используется старая система, поэтому файла `/etc/os-release` может не быть. Версию системы можно посмотреть через `/etc/issue`.
+В образе Metasploitable2 используется старая система, поэтому файла <code>/etc/os-release</code> может не быть. Версия системы проверена через <code>/etc/issue</code>:
 
-```bash
+~~~bash
 cat /etc/issue
 uname -a
 exit
-# Скриншот: container-system.png — идентификатор Metasploitable2 и сведения о системе
-```
+~~~
 
 ![Информация о системе Metasploitable2](img/container-system.png)
 
 ## 5. Завершение работы
 
-```bash
+~~~bash
 docker stop metasploitable2
 docker rm metasploitable2
 docker network rm metasploitable-lab
-# Скриншот: cleanup.png — контейнер и внутренняя сеть удалены
-```
+~~~
 
 ![Удаление контейнера и внутренней сети](img/cleanup.png)
 

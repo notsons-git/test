@@ -12,26 +12,26 @@
 
 ## 1. Запуск MongoDB
 
-```bash
+~~~bash
 docker run -d --name my-mongo -p 27017:27017 \
   -e MONGO_INITDB_ROOT_USERNAME=student \
   -e MONGO_INITDB_ROOT_PASSWORD=studentpass \
   -v mongo_data:/data/db \
   mongo:7
 docker ps
-```
+~~~
 
 ![Запущенный контейнер MongoDB](img/mongo-run.png)
 
 ## 2. Подключение через mongosh
 
-```bash
+~~~bash
 docker exec -it my-mongo mongosh -u student -p studentpass --authenticationDatabase admin
-```
+~~~
 
-В консоли MongoDB выполни:
+В консоли MongoDB выполнены CRUD-операции:
 
-```javascript
+~~~javascript
 use labdb
 db.users.insertOne({ name: "Alex", age: 20, city: "Moscow" })
 db.users.find()
@@ -40,22 +40,26 @@ db.users.find({ age: { $gte: 21 } })
 db.users.deleteOne({ name: "Alex" })
 db.users.find()
 show collections
-```
+~~~
 
 ![CRUD-операции в MongoDB](img/mongo-crud.png)
 
-Выйди командой `exit`.
+Сеанс <code>mongosh</code> завершён командой:
+
+~~~javascript
+exit
+~~~
 
 ## 3. Завершение
 
-```bash
+~~~bash
 docker stop my-mongo
 docker rm my-mongo
-```
+~~~
 
 ![Остановка и удаление контейнера](img/mongo-cleanup.png)
 
-Том `mongo_data` оставлен для сохранения базы.
+Том <code>mongo_data</code> сохранён отдельно от контейнера.
 
 ## Результат
 

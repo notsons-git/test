@@ -8,44 +8,41 @@
 
 </div>
 
-**Цель:** запустить LibreDB Studio в Docker и открыть веб-интерфейс приложения.
+**Цель:** запустить LibreDB Studio в Docker и проверить доступность веб-интерфейса приложения.
 
 ## 1. Запуск контейнера
 
-```bash
+~~~bash
 docker run -d --name libredb-studio -p 3000:3000 \
   -e ADMIN_EMAIL=admin@example.com \
   -e ADMIN_PASSWORD=ChangeThisPassword123! \
   -e JWT_SECRET=replace-with-a-long-random-secret-value \
   ghcr.io/libredb/libredb-studio:latest
 docker ps
-# Скриншот: libredb-run.png — контейнер LibreDB Studio запущен
-```
+~~~
 
 ![Запущенный контейнер LibreDB Studio](img/libredb-run.png)
 
-> Примерные значения переменных нужны для локальной учебной среды. Не используй эти значения как реальные пароли и не публикуй секреты в репозитории.
+> Указанные значения переменных приведены как пример для локальной учебной среды. Для реального развёртывания используются отдельные надёжные пароли и секреты, которые не размещаются в репозитории.
 
 ## 2. Проверка запуска и веб-интерфейса
 
-```bash
+~~~bash
 docker logs --tail 80 libredb-studio
-# Скриншот: libredb-logs.png — журнал запуска приложения
-```
+~~~
 
 ![Журнал запуска LibreDB Studio](img/libredb-logs.png)
 
-Открой **http://localhost:3000/**. После запуска приложения открывается административная панель LibreDB Studio.
+Веб-интерфейс доступен по адресу **http://localhost:3000/**. После запуска приложения открывается административная панель LibreDB Studio.
 
 ![Главная административная панель LibreDB Studio](img/admindashboard.png)
 
 ## 3. Завершение
 
-```bash
+~~~bash
 docker stop libredb-studio
 docker rm libredb-studio
-# Скриншот: cleanup.png — контейнер удалён
-```
+~~~
 
 ![Остановка и удаление контейнера LibreDB Studio](img/cleanup.png)
 
