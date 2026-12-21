@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/cpp-fltk
 cd ~/docker-projects/cpp-fltk
 touch Dockerfile main.cpp CMakeLists.txt
 code .
+# Скриншот: 01-project.png — Dockerfile, main.cpp и CMakeLists.txt в VS Code.
 ~~~
 
 ## 2. main.cpp
@@ -68,27 +69,15 @@ CMD ["./build/fltk_demo"]
 
 ~~~bash
 docker build -t fltk-demo .
+# Скриншот: 02-build.png — успешная сборка графического приложения FLTK.
 echo "$DISPLAY"
 xhost +local:docker
 docker run -it --rm -e DISPLAY="$DISPLAY" -v /tmp/.X11-unix:/tmp/.X11-unix:rw fltk-demo
+# Скриншот: 03-window.png — открытое окно FLTK с кнопкой; снимок сделай до закрытия окна.
 ~~~
 
 Если WSLg и передача графического дисплея настроены, откроется окно FLTK с кнопкой. Закрой окно обычным способом. Команда xhost временно разрешает локальным Docker-клиентам подключение к X-серверу.
 
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile, main.cpp и CMakeLists.txt |
-| 02-build.png | Сборка образа fltk-demo |
-| 03-window.png | Окно FLTK с кнопкой |
-| 04-terminal.png | Команды запуска GUI-контейнера в Ubuntu WSL |
-
-## Результат
-
-Покажи структуру проекта, сборку Docker-образа и успешный запуск приложения. Для веб-приложений добавь страницу в браузере, для графических — открытое окно.
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
