@@ -6,21 +6,7 @@
 
 **Ruby · Bundler · установка gem-зависимости и запуск скрипта**
 
-![WIP](https://img.shields.io/badge/STATUS-WIP-D9A441?style=flat-square&labelColor=161A13)
-
 </div>
-
-**Среда:** Ubuntu в WSL с интеграцией Docker Desktop. Команды вводи в терминале Ubuntu, файлы редактируй в VS Code, открытом из WSL.
-
-> Не удаляй другие контейнеры и образы ради этой работы. У этой лабораторной отдельное имя.
-
-## Перед началом
-
-Перед сборкой запусти Docker Desktop в Windows, дождись состояния **Engine running** и открой Ubuntu WSL. Проверь команды `docker --version` и `docker info`. Если Docker не найден, сначала выполни [настройку интеграции Docker Desktop с WSL из первой лабораторной](../01-HelloWorld/README.md#0-подключение-docker-desktop-к-ubuntu-wsl).
-
-## Как работать с файлами
-
-Блоки `bash` — команды для терминала Ubuntu. Все остальные блоки — содержимое файлов проекта: открой файл с указанным ниже именем в VS Code, вставь туда весь код и нажми **Ctrl+S**. Не вводи содержимое файлов в терминал. После сохранения всех файлов вернись в терминал и выполняй команды сборки из папки проекта.
 
 ## 1. Создание проекта
 
@@ -28,13 +14,10 @@
 mkdir -p ~/docker-projects/ruby-app && cd ~/docker-projects/ruby-app
 touch Dockerfile Gemfile app.rb
 code .
-# Скриншот: 01-project.png — Dockerfile, Gemfile и app.rb в VS Code.
 ~~~
+![Dockerfile, Gemfile и app.rb в VS Code](img/01-project.png)
 
 ## 2. Gemfile
-
-**Куда вставлять:** в VS Code открой файл `Gemfile` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~ruby
 source "https://rubygems.org"
@@ -42,9 +25,6 @@ gem "httparty"
 ~~~
 
 ## 3. app.rb
-
-**Куда вставлять:** в VS Code открой файл `app.rb` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~ruby
 require "httparty"
@@ -64,9 +44,6 @@ end
 
 ## 4. Dockerfile
 
-**Куда вставлять:** в VS Code открой файл `Dockerfile` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
-
 ~~~dockerfile
 FROM ruby:3.3-slim
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
@@ -81,15 +58,17 @@ CMD ["ruby", "app.rb"]
 
 ~~~bash
 docker build -t ruby-app .
-# Скриншот: 02-build.png — сборка Ruby-образа и установка HTTParty через Bundler.
-docker run --rm ruby-app
-# Скриншот: 03-run.png — вывод случайного факта о котах или сообщение о недоступности API.
 ~~~
+![сборка Ruby-образа и установка HTTParty через Bundler](img/02-build.png)
+~~~bash
+docker run --rm ruby-app
+~~~
+![вывод случайного факта о котах или сообщение о недоступности API](img/03-run.png)
 
 В терминале должен появиться случайный факт о котах или диагностическое сообщение, если внешний API недоступен.
 
-**Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
+## Результат
 
-**Исходное задание:** [Приложение на Ruby](https://github.com/rurewa/imfua/blob/main/content/Docker/Dockerfile/Ruby.md)
+Ruby-приложение собрано в Docker, зависимости установлены через Bundler. Скрипт обращается к внешнему API и выводит полученный результат.
 
 [← Ко всем лабораторным Dockerfile](../README.md)
