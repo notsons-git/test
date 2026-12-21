@@ -20,6 +20,7 @@
 mkdir -p ~/docker-projects/my-node-app && cd ~/docker-projects/my-node-app
 touch Dockerfile package.json app.js .dockerignore
 code .
+# Скриншот: 01-project.png — Dockerfile, package.json, app.js и .dockerignore в VS Code.
 ~~~
 
 ## 2. package.json
@@ -79,8 +80,11 @@ CMD ["node", "app.js"]
 
 ~~~bash
 docker build -t my-node-app .
+# Скриншот: 02-build.png — установка Express и успешная сборка Node.js-образа.
 docker run -d --name node-lab -p 3000:3000 my-node-app
 docker ps
+# Скриншот: 03-container.png — контейнер node-lab и порт 3000.
+# Открой http://localhost:3000/ и сделай скриншот: 04-browser.png — ответ веб-приложения Node.js.
 ~~~
 
 Открой **http://localhost:3000/** — должно отобразиться приветствие Node.js.
@@ -90,18 +94,8 @@ docker ps
 ~~~bash
 docker stop node-lab
 docker rm node-lab
+# Скриншот: 05-cleanup.png — контейнер node-lab удалён.
 ~~~
-
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile, package.json, app.js и .dockerignore |
-| 02-build.png | Сборка образа Node.js и установка Express |
-| 03-browser.png | Ответ Express по адресу localhost:3000 |
-| 04-container.png | Работающий контейнер node-lab |
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
