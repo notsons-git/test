@@ -21,10 +21,10 @@
 - `Dockerfile` — создаёт образ на основе PostgreSQL 16 Alpine и копирует SQL-файл инициализации.
 - `init.sql` — создаёт таблицу `lab_notes` и добавляет две начальные записи.
 
-Перейди в папку работы и собери образ:
+Из корня локальной копии репозитория перейди в папку работы и собери образ:
 
 ~~~bash
-cd ~/test/docker-tasks/CloudBeaver
+cd docker-tasks/CloudBeaver
 docker build -t cloudbeaver-postgres:1.0 .
 docker images cloudbeaver-postgres
 ~~~
@@ -160,6 +160,13 @@ docker volume rm cloudbeaver_db_data cloudbeaver_workspace
 | `07-cleanup.png` | Удалённые контейнеры и сеть |
 
 Сохраняй снимки в папку `img/` рядом с этим README. Пароль на скриншотах показывать не нужно.
+
+---
+
+## Документация
+
+- [Официальная инструкция CloudBeaver Community для Docker](https://github.com/dbeaver/cloudbeaver/wiki/CloudBeaver-Community-deployment-from-docker-image)
+- [Начало работы с CloudBeaver](https://github.com/dbeaver/cloudbeaver/wiki/Getting-started)
 
 ---
 
