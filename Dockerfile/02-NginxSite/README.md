@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/my-website
 cd ~/docker-projects/my-website
 touch Dockerfile index.html
 code .
+# Скриншот: 01-project.png — файлы Dockerfile и index.html в VS Code.
 ~~~
 
 Структура: Dockerfile и index.html в одной папке.
@@ -53,8 +54,11 @@ EXPOSE 80
 
 ~~~bash
 docker build -t my-site .
+# Скриншот: 02-build.png — успешная сборка образа my-site.
 docker run -d --name my-site -p 8081:80 -v "$(pwd)":/usr/share/nginx/html my-site
 docker ps
+# Скриншот: 03-container.png — работающий контейнер my-site и проброшенный порт 8081.
+# Открой http://localhost:8081/ и сделай скриншот: 04-browser.png — стартовая страница сайта.
 ~~~
 
 Открой **http://localhost:8081/**. Измени текст в index.html и обнови страницу: благодаря подключённой папке изменение должно отобразиться без пересборки образа.
@@ -63,23 +67,10 @@ docker ps
 
 ~~~bash
 docker stop my-site
+# Скриншот: 05-cleanup.png — остановка и удаление контейнера my-site.
 docker rm my-site
 ~~~
 
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile и index.html |
-| 02-build.png | Успешная сборка образа my-site |
-| 03-browser.png | Сайт открыт по адресу localhost:8081 |
-| 04-update.png | Изменённый текст после обновления index.html |
-
-## Результат
-
-Покажи структуру проекта, сборку Docker-образа и успешный запуск приложения. Для веб-приложений добавь страницу в браузере, для графических — открытое окно.
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
