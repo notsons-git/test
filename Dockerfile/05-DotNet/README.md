@@ -80,8 +80,8 @@ docker ps
 
 ~~~bash
 docker stop dotnet-lab
-# Скриншот: 05-cleanup.png — контейнер dotnet-lab остановлен и удалён.
 docker rm dotnet-lab
+# Скриншот: 05-cleanup.png — контейнер dotnet-lab остановлен и удалён.
 ~~~
 
 
