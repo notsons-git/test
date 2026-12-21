@@ -20,6 +20,7 @@
 mkdir -p ~/docker-projects/my-ts-app/src && cd ~/docker-projects/my-ts-app
 touch Dockerfile package.json tsconfig.json .dockerignore src/index.ts
 code .
+# Скриншот: 01-project.png — src/index.ts, package.json, tsconfig.json и Dockerfile в VS Code.
 ~~~
 
 ## 2. src/index.ts
@@ -95,20 +96,12 @@ CMD ["node", "dist/index.js"]
 
 ~~~bash
 docker build -t my-ts-app .
+# Скриншот: 02-build.png — компиляция TypeScript на этапе builder и сборка образа.
 docker run --rm my-ts-app
+# Скриншот: 03-run.png — вывод скомпилированного TypeScript-приложения.
 ~~~
 
 Ожидаемый вывод: **Hello, Developer! Welcome to TypeScript in Docker!**. TypeScript компилируется на первом этапе, во второй образ попадает готовый JavaScript.
-
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Структура TypeScript-проекта и index.ts |
-| 02-build.png | Компиляция TypeScript на этапе builder |
-| 03-run.png | Вывод скомпилированного приложения |
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
