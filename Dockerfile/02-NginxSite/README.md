@@ -67,8 +67,8 @@ docker ps
 
 ~~~bash
 docker stop my-site
-# Скриншот: 05-cleanup.png — остановка и удаление контейнера my-site.
 docker rm my-site
+# Скриншот: 05-cleanup.png — контейнер my-site остановлен и удалён.
 ~~~
 
 
