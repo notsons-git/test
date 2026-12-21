@@ -6,21 +6,7 @@
 
 **Node.js · компиляция TypeScript · отдельный runtime-образ**
 
-![WIP](https://img.shields.io/badge/STATUS-WIP-D9A441?style=flat-square&labelColor=161A13)
-
 </div>
-
-**Среда:** Ubuntu в WSL с интеграцией Docker Desktop. Команды вводи в терминале Ubuntu, файлы редактируй в VS Code, открытом из WSL.
-
-> Не удаляй другие контейнеры и образы ради этой работы. У этой лабораторной отдельное имя.
-
-## Перед началом
-
-Перед сборкой запусти Docker Desktop в Windows, дождись состояния **Engine running** и открой Ubuntu WSL. Проверь команды `docker --version` и `docker info`. Если Docker не найден, сначала выполни [настройку интеграции Docker Desktop с WSL из первой лабораторной](../01-HelloWorld/README.md#0-подключение-docker-desktop-к-ubuntu-wsl).
-
-## Как работать с файлами
-
-Блоки `bash` — команды для терминала Ubuntu. Все остальные блоки — содержимое файлов проекта: открой файл с указанным ниже именем в VS Code, вставь туда весь код и нажми **Ctrl+S**. Не вводи содержимое файлов в терминал. После сохранения всех файлов вернись в терминал и выполняй команды сборки из папки проекта.
 
 ## 1. Создание проекта
 
@@ -28,13 +14,10 @@
 mkdir -p ~/docker-projects/my-ts-app/src && cd ~/docker-projects/my-ts-app
 touch Dockerfile package.json tsconfig.json .dockerignore src/index.ts
 code .
-# Скриншот: 01-project.png — src/index.ts, package.json, tsconfig.json и Dockerfile в VS Code.
 ~~~
+![src/index.ts, package.json, tsconfig.json и Dockerfile в VS Code](img/01-project.png)
 
 ## 2. src/index.ts
-
-**Куда вставлять:** в VS Code открой файл `src/index.ts` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~typescript
 const greet = (name: string): void => {
@@ -44,9 +27,6 @@ greet("Developer");
 ~~~
 
 ## 3. package.json
-
-**Куда вставлять:** в VS Code открой файл `package.json` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~json
 {
@@ -59,9 +39,6 @@ greet("Developer");
 ~~~
 
 ## 4. tsconfig.json
-
-**Куда вставлять:** в VS Code открой файл `tsconfig.json` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~json
 {
@@ -83,9 +60,6 @@ greet("Developer");
 
 ## 5. .dockerignore
 
-**Куда вставлять:** в VS Code открой файл `.dockerignore` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
-
 ~~~text
 node_modules
 dist
@@ -95,9 +69,6 @@ dist
 ~~~
 
 ## 6. Dockerfile
-
-**Куда вставлять:** в VS Code открой файл `Dockerfile` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~dockerfile
 FROM node:20-alpine AS builder
@@ -119,15 +90,17 @@ CMD ["node", "dist/index.js"]
 
 ~~~bash
 docker build -t my-ts-app .
-# Скриншот: 02-build.png — компиляция TypeScript на этапе builder и сборка образа.
-docker run --rm my-ts-app
-# Скриншот: 03-run.png — вывод скомпилированного TypeScript-приложения.
 ~~~
+![компиляция TypeScript на этапе builder и сборка образа](img/02-build.png)
+~~~bash
+docker run --rm my-ts-app
+~~~
+![вывод скомпилированного TypeScript-приложения](img/03-run.png)
 
 Ожидаемый вывод: **Hello, Developer! Welcome to TypeScript in Docker!**. TypeScript компилируется на первом этапе, во второй образ попадает готовый JavaScript.
 
-**Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
+## Результат
 
-**Исходное задание:** [Приложение на TypeScript](https://github.com/rurewa/imfua/blob/main/content/Docker/Dockerfile/TypeScript.md)
+TypeScript-код компилируется на этапе сборки; готовое приложение запускается в отдельном runtime-образе.
 
 [← Ко всем лабораторным Dockerfile](../README.md)
