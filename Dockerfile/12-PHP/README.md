@@ -20,6 +20,7 @@
 mkdir -p ~/docker-projects/php-docker/src && cd ~/docker-projects/php-docker
 touch Dockerfile src/index.php
 code .
+# Скриншот: 01-project.png — Dockerfile и src/index.php в VS Code.
 ~~~
 
 ## 2. src/index.php
@@ -53,8 +54,11 @@ EXPOSE 80
 
 ~~~bash
 docker build -t php-app .
+# Скриншот: 02-build.png — успешная сборка PHP + Apache.
 docker run -d --name php-lab -p 8086:80 php-app
 docker ps
+# Скриншот: 03-container.png — контейнер php-lab и опубликованный порт 8086.
+# Открой http://localhost:8086/ и сделай скриншот: 04-browser.png — страница PHP с приветствием и версией PHP.
 ~~~
 
 Открой **http://localhost:8086/** — должны отобразиться приветствие и версия PHP.
@@ -64,18 +68,8 @@ docker ps
 ~~~bash
 docker stop php-lab
 docker rm php-lab
+# Скриншот: 05-cleanup.png — контейнер php-lab удалён.
 ~~~
-
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile и src/index.php |
-| 02-build.png | Сборка образа php-app |
-| 03-browser.png | Страница PHP с приветствием и версией интерпретатора |
-| 04-container.png | Запущенный контейнер php-lab |
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
