@@ -6,21 +6,7 @@
 
 **CMake · FTXUI · интерактивное меню в терминале**
 
-![WIP](https://img.shields.io/badge/STATUS-WIP-D9A441?style=flat-square&labelColor=161A13)
-
 </div>
-
-**Среда:** Ubuntu в WSL с интеграцией Docker Desktop. Команды вводи в терминале Ubuntu, файлы редактируй в VS Code, открытом из WSL.
-
-> Не удаляй другие контейнеры и образы ради этой работы. У каждой лабораторной свои имена. Для веб-приложений используется отдельный порт — проверь, что он свободен.
-
-## Перед началом
-
-Перед сборкой запусти Docker Desktop в Windows, дождись состояния **Engine running** и открой Ubuntu WSL. Проверь команды `docker --version` и `docker info`. Если Docker не найден, сначала выполни [настройку интеграции Docker Desktop с WSL из первой лабораторной](../01-HelloWorld/README.md#0-подключение-docker-desktop-к-ubuntu-wsl).
-
-## Как работать с файлами
-
-Блоки `bash` — команды для терминала Ubuntu. Все остальные блоки — содержимое файлов проекта: открой файл с указанным ниже именем в VS Code, вставь туда весь код и нажми **Ctrl+S**. Не вводи содержимое файлов в терминал. После сохранения всех файлов вернись в терминал и выполняй команды сборки из папки проекта.
 
 ## 1. Создание проекта
 
@@ -29,13 +15,10 @@ mkdir -p ~/docker-projects/cpp-ftxui
 cd ~/docker-projects/cpp-ftxui
 touch Dockerfile main.cpp CMakeLists.txt
 code .
-# Скриншот: 01-project.png — main.cpp, CMakeLists.txt и Dockerfile в VS Code.
 ~~~
+![main.cpp, CMakeLists.txt и Dockerfile в VS Code](img/01-project.png)
 
 ## 2. main.cpp
-
-**Куда вставлять:** в VS Code открой файл `main.cpp` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~cpp
 #include <iostream>
@@ -61,9 +44,6 @@ int main() {
 
 ## 3. CMakeLists.txt
 
-**Куда вставлять:** в VS Code открой файл `CMakeLists.txt` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
-
 ~~~cmake
 cmake_minimum_required(VERSION 3.10)
 project(ftxui_demo)
@@ -80,9 +60,6 @@ target_link_libraries(ftxui_demo PRIVATE ftxui::component ftxui::dom ftxui::scre
 ~~~
 
 ## 4. Dockerfile
-
-**Куда вставлять:** в VS Code открой файл `Dockerfile` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~dockerfile
 FROM ubuntu:22.04 AS build
@@ -101,16 +78,17 @@ CMD ["ftxui_demo"]
 
 ~~~bash
 docker build -t ftxui-demo .
-# Скриншот: 02-build.png — успешная сборка FTXUI и образа.
-docker run -it --rm ftxui-demo
-# Скриншот: 03-menu.png — меню FTXUI в терминале (сделай снимок, пока меню открыто, до нажатия Enter).
 ~~~
+![успешная сборка FTXUI и образа](img/02-build.png)
+~~~bash
+docker run -it --rm ftxui-demo
+~~~
+![меню FTXUI в терминале](img/03-menu.png)
 
 Перемещайся по меню стрелками и выбери пункт клавишей Enter. После выбора приложение выведет номер пункта.
 
+## Результат
 
-**Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
-
-**Исходное задание:** [Консольное приложение на C++ и FTXUI](https://github.com/rurewa/imfua/blob/main/content/Docker/Dockerfile/ftxui.md)
+Приложение на C++ с библиотекой FTXUI собрано в контейнере и запускает интерактивное меню в терминале.
 
 [← Ко всем лабораторным Dockerfile](../README.md)
