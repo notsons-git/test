@@ -20,6 +20,7 @@
 mkdir -p ~/docker-projects/ruby-app && cd ~/docker-projects/ruby-app
 touch Dockerfile Gemfile app.rb
 code .
+# Скриншот: 01-project.png — Dockerfile, Gemfile и app.rb в VS Code.
 ~~~
 
 ## 2. Gemfile
@@ -63,20 +64,12 @@ CMD ["ruby", "app.rb"]
 
 ~~~bash
 docker build -t ruby-app .
+# Скриншот: 02-build.png — сборка Ruby-образа и установка HTTParty через Bundler.
 docker run --rm ruby-app
+# Скриншот: 03-run.png — вывод случайного факта о котах или сообщение о недоступности API.
 ~~~
 
 В терминале должен появиться случайный факт о котах или диагностическое сообщение, если внешний API недоступен.
-
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile, Gemfile и app.rb |
-| 02-build.png | Установка зависимостей Bundler при сборке |
-| 03-run.png | Результат выполнения Ruby-скрипта |
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
