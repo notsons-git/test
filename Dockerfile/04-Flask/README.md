@@ -78,8 +78,8 @@ docker build -t my-flask-app .
 docker run -d --name flask-lab -p 8082:5000 my-flask-app
 docker ps
 # Скриншот: 03-container.png — работающий контейнер flask-lab и порт 8082.
-# Открой http://localhost:8082/health и сделай скриншот: 05-health.png — JSON со статусом healthy.
 # Открой http://localhost:8082/ и сделай скриншот: 04-browser.png — главная страница Flask.
+# Открой http://localhost:8082/health и сделай скриншот: 05-health.png — JSON со статусом healthy.
 ~~~
 
 Открой **http://localhost:8082/**, затем **http://localhost:8082/health**. Первая страница покажет приветствие, вторая — JSON со статусом healthy.
@@ -88,8 +88,8 @@ docker ps
 
 ~~~bash
 docker stop flask-lab
-# Скриншот: 06-cleanup.png — контейнер flask-lab остановлен и удалён.
 docker rm flask-lab
+# Скриншот: 06-cleanup.png — контейнер flask-lab остановлен и удалён.
 ~~~
 
 
