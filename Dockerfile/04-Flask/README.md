@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/simple-flask-app
 cd ~/docker-projects/simple-flask-app
 touch Dockerfile app.py requirements.txt .dockerignore
 code .
+# Скриншот: 01-project.png — файлы Dockerfile, app.py, requirements.txt и .dockerignore.
 ~~~
 
 ## 2. requirements.txt
@@ -73,8 +74,12 @@ CMD ["python", "app.py"]
 
 ~~~bash
 docker build -t my-flask-app .
+# Скриншот: 02-build.png — успешная сборка Flask-образа и установка Flask.
 docker run -d --name flask-lab -p 8082:5000 my-flask-app
 docker ps
+# Скриншот: 03-container.png — работающий контейнер flask-lab и порт 8082.
+# Открой http://localhost:8082/health и сделай скриншот: 05-health.png — JSON со статусом healthy.
+# Открой http://localhost:8082/ и сделай скриншот: 04-browser.png — главная страница Flask.
 ~~~
 
 Открой **http://localhost:8082/**, затем **http://localhost:8082/health**. Первая страница покажет приветствие, вторая — JSON со статусом healthy.
@@ -83,23 +88,10 @@ docker ps
 
 ~~~bash
 docker stop flask-lab
+# Скриншот: 06-cleanup.png — контейнер flask-lab остановлен и удалён.
 docker rm flask-lab
 ~~~
 
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Структура проекта и файлы Flask-приложения |
-| 02-build.png | Сборка образа my-flask-app |
-| 03-browser.png | Главная страница Flask по адресу localhost:8082 |
-| 04-health.png | JSON-ответ маршрута /health |
-
-## Результат
-
-Покажи структуру проекта, сборку Docker-образа и успешный запуск приложения. Для веб-приложений добавь страницу в браузере, для графических — открытое окно.
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
