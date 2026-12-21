@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/cpp-ftxui
 cd ~/docker-projects/cpp-ftxui
 touch Dockerfile main.cpp CMakeLists.txt
 code .
+# Скриншот: 01-project.png — main.cpp, CMakeLists.txt и Dockerfile в VS Code.
 ~~~
 
 ## 2. main.cpp
@@ -83,25 +84,13 @@ CMD ["ftxui_demo"]
 
 ~~~bash
 docker build -t ftxui-demo .
+# Скриншот: 02-build.png — успешная сборка FTXUI и образа.
 docker run -it --rm ftxui-demo
+# Скриншот: 03-menu.png — меню FTXUI в терминале (сделай снимок, пока меню открыто, до нажатия Enter).
 ~~~
 
 Перемещайся по меню стрелками и выбери пункт клавишей Enter. После выбора приложение выведет номер пункта.
 
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | main.cpp, CMakeLists.txt и Dockerfile |
-| 02-build.png | Сборка FTXUI и создание образа |
-| 03-menu.png | Интерактивное меню FTXUI в терминале |
-| 04-result.png | Выбранный пункт и вывод результата после Enter |
-
-## Результат
-
-Покажи структуру проекта, сборку Docker-образа и успешный запуск приложения. Для веб-приложений добавь страницу в браузере, для графических — открытое окно.
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
