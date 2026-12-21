@@ -21,10 +21,10 @@
 - `Dockerfile` — создаёт образ на основе PostgreSQL 16 Alpine и копирует SQL-файл инициализации.
 - `init.sql` — создаёт таблицу `lab_notes` и добавляет две начальные записи.
 
-Перейди в каталог лабораторной работы и собери образ:
+Из корня локальной копии репозитория перейди в каталог работы и собери образ:
 
 ~~~bash
-cd ~/test/docker-tasks/pgAdmin
+cd docker-tasks/pgAdmin
 docker build -t pgadmin-postgres:1.0 .
 docker images pgadmin-postgres
 ~~~
@@ -172,6 +172,13 @@ docker volume rm pgadmin_db_data pgadmin_data
 | `07-cleanup.png` | Удалённые контейнеры и сеть |
 
 Сохраняй снимки в папку `img/` рядом с этим README. Пароль на скриншотах показывать не нужно.
+
+---
+
+## Документация
+
+- [Официальная документация pgAdmin: контейнерное развёртывание](https://www.pgadmin.org/docs/pgadmin4/latest/container_deployment.html)
+- [Образ pgAdmin на Docker Hub](https://hub.docker.com/r/dpage/pgadmin4)
 
 ---
 
