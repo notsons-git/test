@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/cpp-docker
 cd ~/docker-projects/cpp-docker
 touch Dockerfile hello.cpp
 code .
+# Скриншот: 01-project.png — Dockerfile и hello.cpp в VS Code.
 ~~~
 
 ## 2. hello.cpp
@@ -53,13 +54,16 @@ CMD ["hello"]
 
 ~~~bash
 docker build -t cpp-hello .
+# Скриншот: 02-build.png — компиляция C++ и успешная сборка образа.
 docker run --rm cpp-hello
+# Скриншот: 03-run.png — вывод Hello, Docker! from C++.
 ~~~
 
 ## 5. Исследование контейнера
 
 ~~~bash
 docker run -it --rm --entrypoint sh cpp-hello
+# Скриншот: 04-shell.png — оболочка контейнера и запуск /usr/local/bin/hello.
 ~~~
 
 Внутри контейнера выполни:
@@ -70,20 +74,6 @@ ls -l /usr/local/bin/hello
 exit
 ~~~
 
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile и hello.cpp |
-| 02-build.png | Многоэтапная сборка cpp-hello |
-| 03-run.png | Вывод программы C++ |
-| 04-shell.png | Запуск бинарника из оболочки контейнера |
-
-## Результат
-
-Покажи структуру проекта, сборку Docker-образа и успешный запуск приложения. Для веб-приложений добавь страницу в браузере, для графических — открытое окно.
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
