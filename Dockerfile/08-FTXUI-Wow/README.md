@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/ftxui-wow
 cd ~/docker-projects/ftxui-wow
 touch Dockerfile main.cpp CMakeLists.txt
 code .
+# Скриншот: 01-project.png — main.cpp, CMakeLists.txt и Dockerfile в VS Code.
 ~~~
 
 ## 2. main.cpp
@@ -108,25 +109,13 @@ CMD ["ftxui_wow"]
 
 ~~~bash
 docker build -t ftxui-wow .
+# Скриншот: 02-build.png — успешная сборка образа ftxui-wow.
 docker run -it --rm ftxui-wow
+# Скриншот: 03-interface.png — интерфейс FTXUI WOW с анимированной шкалой, пока приложение открыто.
 ~~~
 
 Должно открыться псевдографическое окно с заголовком, анимированной шкалой и кнопкой Exit. Для выхода нажми кнопку. В этом варианте поток анимации останавливается и завершается вместе с интерфейсом.
 
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | main.cpp, CMakeLists.txt и Dockerfile |
-| 02-build.png | Сборка образа ftxui-wow |
-| 03-interface.png | FTXUI WOW с анимированной шкалой |
-| 04-exit.png | Завершение приложения после Exit |
-
-## Результат
-
-Покажи структуру проекта, сборку Docker-образа и успешный запуск приложения. Для веб-приложений добавь страницу в браузере, для графических — открытое окно.
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
