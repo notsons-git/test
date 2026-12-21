@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/my-java-app/src/main/java/com/example
 cd ~/docker-projects/my-java-app
 touch Dockerfile pom.xml src/main/java/com/example/MyApp.java
 code .
+# Скриншот: 01-project.png — Dockerfile, pom.xml и MyApp.java в VS Code.
 ~~~
 
 ## 2. src/main/java/com/example/MyApp.java
@@ -79,20 +80,12 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 ~~~bash
 docker build -t my-java-app .
+# Скриншот: 02-build.png — сборка Maven, создание JAR и финального JRE-образа.
 docker run --rm my-java-app
+# Скриншот: 03-run.png — вывод Hello, World! from Dockerized Java!.
 ~~~
 
 Ожидаемый вывод: **Hello, World! from Dockerized Java!**.
-
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile, pom.xml и MyApp.java |
-| 02-build.png | Сборка Maven и создание JAR |
-| 03-run.png | Результат запуска Java-приложения |
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
