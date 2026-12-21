@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/MyApp
 cd ~/docker-projects/MyApp
 touch Dockerfile MyApp.csproj Program.cs
 code .
+# Скриншот: 01-project.png — Dockerfile, Program.cs и MyApp.csproj в VS Code.
 ~~~
 
 ## 2. MyApp.csproj
@@ -66,8 +67,11 @@ ENTRYPOINT ["dotnet", "MyApp.dll"]
 
 ~~~bash
 docker build -t myapp .
+# Скриншот: 02-build.png — сборка и публикация ASP.NET Core на этапе build.
 docker run -d --name dotnet-lab -p 8085:80 myapp
 docker ps
+# Скриншот: 03-container.png — запущенный dotnet-lab и порт 8085.
+# Открой http://localhost:8085/ и сделай скриншот: 04-browser.png — страница приложения ASP.NET Core.
 ~~~
 
 Открой **http://localhost:8085/** — должно отобразиться приветствие приложения.
@@ -76,23 +80,10 @@ docker ps
 
 ~~~bash
 docker stop dotnet-lab
+# Скриншот: 05-cleanup.png — контейнер dotnet-lab остановлен и удалён.
 docker rm dotnet-lab
 ~~~
 
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile, Program.cs и MyApp.csproj |
-| 02-build.png | Этапы restore и publish при сборке |
-| 03-browser.png | ASP.NET Core по адресу localhost:8085 |
-| 04-container.png | Контейнер dotnet-lab в docker ps |
-
-## Результат
-
-Покажи структуру проекта, сборку Docker-образа и успешный запуск приложения. Для веб-приложений добавь страницу в браузере, для графических — открытое окно.
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
