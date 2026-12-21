@@ -6,21 +6,7 @@
 
 **Cargo · многоэтапная сборка · запуск release-бинарника**
 
-![WIP](https://img.shields.io/badge/STATUS-WIP-D9A441?style=flat-square&labelColor=161A13)
-
 </div>
-
-**Среда:** Ubuntu в WSL с интеграцией Docker Desktop. Команды вводи в терминале Ubuntu, файлы редактируй в VS Code, открытом из WSL.
-
-> Не удаляй другие контейнеры и образы ради этой работы. У каждой лабораторной свои имена. Для веб-приложений используется отдельный порт — проверь, что он свободен.
-
-## Перед началом
-
-Перед сборкой запусти Docker Desktop в Windows, дождись состояния **Engine running** и открой Ubuntu WSL. Проверь команды `docker --version` и `docker info`. Если Docker не найден, сначала выполни [настройку интеграции Docker Desktop с WSL из первой лабораторной](../01-HelloWorld/README.md#0-подключение-docker-desktop-к-ubuntu-wsl).
-
-## Как работать с файлами
-
-Блоки `bash` — команды для терминала Ubuntu. Все остальные блоки — содержимое файлов проекта: открой файл с указанным ниже именем в VS Code, вставь туда весь код и нажми **Ctrl+S**. Не вводи содержимое файлов в терминал. После сохранения всех файлов вернись в терминал и выполняй команды сборки из папки проекта.
 
 ## 1. Создание проекта
 
@@ -29,13 +15,10 @@ mkdir -p ~/docker-projects/rust-docker/src
 cd ~/docker-projects/rust-docker
 touch Dockerfile Cargo.toml .dockerignore src/main.rs
 code .
-# Скриншот: 01-project.png — Cargo.toml, src/main.rs и Dockerfile в VS Code.
 ~~~
+![Cargo.toml, src/main.rs и Dockerfile в VS Code](img/01-project.png)
 
 ## 2. src/main.rs
-
-**Куда вставлять:** в VS Code открой файл `src/main.rs` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~rust
 fn main() {
@@ -44,9 +27,6 @@ fn main() {
 ~~~
 
 ## 3. Cargo.toml
-
-**Куда вставлять:** в VS Code открой файл `Cargo.toml` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~toml
 [package]
@@ -66,9 +46,6 @@ strip = true
 
 ## 4. .dockerignore
 
-**Куда вставлять:** в VS Code открой файл `.dockerignore` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
-
 ~~~text
 target/
 .git/
@@ -79,9 +56,6 @@ Dockerfile
 ~~~
 
 ## 5. Dockerfile
-
-**Куда вставлять:** в VS Code открой файл `Dockerfile` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~dockerfile
 FROM rust:1-slim AS build
@@ -99,10 +73,12 @@ CMD ["rust-app"]
 
 ~~~bash
 docker build -t rust-app .
-# Скриншот: 02-build.png — компиляция Rust и создание образа.
-docker run --rm rust-app
-# Скриншот: 03-run.png — вывод Hello from Rust inside Docker!.
 ~~~
+![компиляция Rust и создание образа](img/02-build.png)
+~~~bash
+docker run --rm rust-app
+~~~
+![вывод Hello from Rust inside Docker!](img/03-run.png)
 
 Ожидаемый вывод: **Hello from Rust inside Docker!**
 
@@ -110,14 +86,15 @@ docker run --rm rust-app
 
 ~~~bash
 docker run -it --rm --entrypoint sh rust-app
-# Скриншот: 04-shell.png — оболочка контейнера и запуск бинарного файла rust-app.
+~~~
+![оболочка контейнера и запуск бинарного файла rust-app](img/04-shell.png)
+~~~bash
 /usr/local/bin/rust-app
 exit
 ~~~
 
+## Результат
 
-**Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
-
-**Исходное задание:** [Приложение на Rust](https://github.com/rurewa/imfua/blob/main/content/Docker/Dockerfile/Rust.md)
+Rust-приложение собрано с помощью Cargo в многоэтапной Docker-сборке и запускается из итогового образа.
 
 [← Ко всем лабораторным Dockerfile](../README.md)
