@@ -6,21 +6,7 @@
 
 **Maven · Java 17 · многоэтапная сборка JAR и запуск в JRE**
 
-![WIP](https://img.shields.io/badge/STATUS-WIP-D9A441?style=flat-square&labelColor=161A13)
-
 </div>
-
-**Среда:** Ubuntu в WSL с интеграцией Docker Desktop. Команды вводи в терминале Ubuntu, файлы редактируй в VS Code, открытом из WSL.
-
-> Не удаляй другие контейнеры и образы ради этой работы. У этой лабораторной отдельное имя.
-
-## Перед началом
-
-Перед сборкой запусти Docker Desktop в Windows, дождись состояния **Engine running** и открой Ubuntu WSL. Проверь команды `docker --version` и `docker info`. Если Docker не найден, сначала выполни [настройку интеграции Docker Desktop с WSL из первой лабораторной](../01-HelloWorld/README.md#0-подключение-docker-desktop-к-ubuntu-wsl).
-
-## Как работать с файлами
-
-Блоки `bash` — команды для терминала Ubuntu. Все остальные блоки — содержимое файлов проекта: открой файл с указанным ниже именем в VS Code, вставь туда весь код и нажми **Ctrl+S**. Не вводи содержимое файлов в терминал. После сохранения всех файлов вернись в терминал и выполняй команды сборки из папки проекта.
 
 ## 1. Создание структуры
 
@@ -29,13 +15,10 @@ mkdir -p ~/docker-projects/my-java-app/src/main/java/com/example
 cd ~/docker-projects/my-java-app
 touch Dockerfile pom.xml src/main/java/com/example/MyApp.java
 code .
-# Скриншот: 01-project.png — Dockerfile, pom.xml и MyApp.java в VS Code.
 ~~~
+![Dockerfile, pom.xml и MyApp.java в VS Code](img/01-project.png)
 
 ## 2. src/main/java/com/example/MyApp.java
-
-**Куда вставлять:** в VS Code открой файл `src/main/java/com/example/MyApp.java` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~java
 package com.example;
@@ -47,9 +30,6 @@ public class MyApp {
 ~~~
 
 ## 3. pom.xml
-
-**Куда вставлять:** в VS Code открой файл `pom.xml` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~xml
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -76,9 +56,6 @@ public class MyApp {
 
 ## 4. Dockerfile
 
-**Куда вставлять:** в VS Code открой файл `Dockerfile` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
-
 ~~~dockerfile
 FROM maven:3.8.5-eclipse-temurin-17 AS builder
 WORKDIR /build
@@ -97,15 +74,17 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 ~~~bash
 docker build -t my-java-app .
-# Скриншот: 02-build.png — сборка Maven, создание JAR и финального JRE-образа.
-docker run --rm my-java-app
-# Скриншот: 03-run.png — вывод Hello, World! from Dockerized Java!.
 ~~~
+![сборка Maven, создание JAR и финального JRE-образа](img/02-build.png)
+~~~bash
+docker run --rm my-java-app
+~~~
+![вывод Hello, World! from Dockerized Java!](img/03-run.png)
 
 Ожидаемый вывод: **Hello, World! from Dockerized Java!**.
 
-**Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
+## Результат
 
-**Исходное задание:** [Java](https://github.com/rurewa/imfua/blob/main/content/Docker/Dockerfile/java.md)
+Java-приложение собирается Maven в JAR-файл и запускается в отдельном JRE-образе.
 
 [← Ко всем лабораторным Dockerfile](../README.md)
