@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/rust-docker/src
 cd ~/docker-projects/rust-docker
 touch Dockerfile Cargo.toml .dockerignore src/main.rs
 code .
+# Скриншот: 01-project.png — Cargo.toml, src/main.rs и Dockerfile в VS Code.
 ~~~
 
 ## 2. src/main.rs
@@ -78,7 +79,9 @@ CMD ["rust-app"]
 
 ~~~bash
 docker build -t rust-app .
+# Скриншот: 02-build.png — компиляция Rust и создание образа.
 docker run --rm rust-app
+# Скриншот: 03-run.png — вывод Hello from Rust inside Docker!.
 ~~~
 
 Ожидаемый вывод: **Hello from Rust inside Docker!**
@@ -87,24 +90,11 @@ docker run --rm rust-app
 
 ~~~bash
 docker run -it --rm --entrypoint sh rust-app
+# Скриншот: 04-shell.png — оболочка контейнера и запуск бинарного файла rust-app.
 /usr/local/bin/rust-app
 exit
 ~~~
 
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Cargo.toml, src/main.rs и Dockerfile |
-| 02-build.png | Сборка Rust-проекта в Docker |
-| 03-run.png | Вывод приложения Rust |
-| 04-shell.png | Запуск бинарника из оболочки контейнера |
-
-## Результат
-
-Покажи структуру проекта, сборку Docker-образа и успешный запуск приложения. Для веб-приложений добавь страницу в браузере, для графических — открытое окно.
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
