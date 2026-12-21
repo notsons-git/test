@@ -6,21 +6,7 @@
 
 **C++ · CMake · псевдографический интерфейс с анимированной шкалой**
 
-![WIP](https://img.shields.io/badge/STATUS-WIP-D9A441?style=flat-square&labelColor=161A13)
-
 </div>
-
-**Среда:** Ubuntu в WSL с интеграцией Docker Desktop. Команды вводи в терминале Ubuntu, файлы редактируй в VS Code, открытом из WSL.
-
-> Не удаляй другие контейнеры и образы ради этой работы. У каждой лабораторной свои имена. Для веб-приложений используется отдельный порт — проверь, что он свободен.
-
-## Перед началом
-
-Перед сборкой запусти Docker Desktop в Windows, дождись состояния **Engine running** и открой Ubuntu WSL. Проверь команды `docker --version` и `docker info`. Если Docker не найден, сначала выполни [настройку интеграции Docker Desktop с WSL из первой лабораторной](../01-HelloWorld/README.md#0-подключение-docker-desktop-к-ubuntu-wsl).
-
-## Как работать с файлами
-
-Блоки `bash` — команды для терминала Ubuntu. Все остальные блоки — содержимое файлов проекта: открой файл с указанным ниже именем в VS Code, вставь туда весь код и нажми **Ctrl+S**. Не вводи содержимое файлов в терминал. После сохранения всех файлов вернись в терминал и выполняй команды сборки из папки проекта.
 
 ## 1. Создание проекта
 
@@ -29,13 +15,10 @@ mkdir -p ~/docker-projects/ftxui-wow
 cd ~/docker-projects/ftxui-wow
 touch Dockerfile main.cpp CMakeLists.txt
 code .
-# Скриншот: 01-project.png — main.cpp, CMakeLists.txt и Dockerfile в VS Code.
 ~~~
+![main.cpp, CMakeLists.txt и Dockerfile в VS Code](img/01-project.png)
 
 ## 2. main.cpp
-
-**Куда вставлять:** в VS Code открой файл `main.cpp` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~cpp
 #include <atomic>
@@ -86,9 +69,6 @@ int main() {
 
 ## 3. CMakeLists.txt
 
-**Куда вставлять:** в VS Code открой файл `CMakeLists.txt` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
-
 ~~~cmake
 cmake_minimum_required(VERSION 3.10)
 project(ftxui_wow)
@@ -105,9 +85,6 @@ target_link_libraries(ftxui_wow PRIVATE ftxui::component ftxui::dom ftxui::scree
 ~~~
 
 ## 4. Dockerfile
-
-**Куда вставлять:** в VS Code открой файл `Dockerfile` в панели Explorer. Полностью вставь следующий код в этот файл и сохрани его клавишами **Ctrl+S**. Код ниже не вводи в терминал.
-
 
 ~~~dockerfile
 FROM ubuntu:22.04 AS build
@@ -126,16 +103,17 @@ CMD ["ftxui_wow"]
 
 ~~~bash
 docker build -t ftxui-wow .
-# Скриншот: 02-build.png — успешная сборка образа ftxui-wow.
-docker run -it --rm ftxui-wow
-# Скриншот: 03-interface.png — интерфейс FTXUI WOW с анимированной шкалой, пока приложение открыто.
 ~~~
+![успешная сборка образа ftxui-wow](img/02-build.png)
+~~~bash
+docker run -it --rm ftxui-wow
+~~~
+![интерфейс FTXUI WOW с анимированной шкалой, пока приложение открыто](img/03-interface.png)
 
 Должно открыться псевдографическое окно с заголовком, анимированной шкалой и кнопкой Exit. Для выхода нажми кнопку. В этом варианте поток анимации останавливается и завершается вместе с интерфейсом.
 
+## Результат
 
-**Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
-
-**Исходное задание:** [Wow — консольное псевдографическое приложение на C++ и FTXUI](https://github.com/rurewa/imfua/blob/main/content/Docker/Dockerfile/ftxui_wow.md)
+Приложение FTXUI WOW собрано в Docker и отображает терминальный интерфейс с анимированной шкалой.
 
 [← Ко всем лабораторным Dockerfile](../README.md)
