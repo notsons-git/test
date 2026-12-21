@@ -21,6 +21,7 @@ mkdir -p ~/docker-projects/my-python-app
 cd ~/docker-projects/my-python-app
 touch Dockerfile app.py
 code .
+# Скриншот: 01-project.png — Dockerfile и app.py в VS Code.
 ~~~
 
 ## 2. Файл app.py
@@ -42,24 +43,13 @@ CMD ["python", "app.py"]
 
 ~~~bash
 docker build -t my-python-app .
+# Скриншот: 02-build.png — успешная сборка образа my-python-app.
 docker run --rm my-python-app
+# Скриншот: 03-run.png — вывод Hello from Python in Docker!.
 ~~~
 
 Ожидаемый результат: **Hello from Python in Docker!**. Контейнер автоматически удалится после выполнения.
 
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Файлы app.py и Dockerfile |
-| 02-build.png | Сборка образа my-python-app |
-| 03-run.png | Вывод скрипта Python из контейнера |
-
-## Результат
-
-Покажи структуру проекта, сборку Docker-образа и успешный запуск приложения. Для веб-приложений добавь страницу в браузере, для графических — открытое окно.
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
