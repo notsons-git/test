@@ -20,6 +20,7 @@
 mkdir -p ~/docker-projects/qt5-docker-app && cd ~/docker-projects/qt5-docker-app
 touch Dockerfile main.cpp CMakeLists.txt
 code .
+# Скриншот: 01-project.png — Dockerfile, main.cpp и CMakeLists.txt в VS Code.
 ~~~
 
 ## 2. main.cpp
@@ -68,23 +69,14 @@ CMD ["./build/app"]
 
 ~~~bash
 docker build -t qt5-docker-app .
+# Скриншот: 02-build.png — сборка Qt5-приложения и создание образа.
 echo "$DISPLAY"
 xhost +local:docker
 docker run --rm -it -e DISPLAY="$DISPLAY" -e QT_X11_NO_MITSHM=1 -v /tmp/.X11-unix:/tmp/.X11-unix:rw qt5-docker-app
+# Скриншот: 03-window.png — открытое окно Qt5; снимок сделай до закрытия приложения.
 ~~~
 
 Если WSLg и передача графического дисплея настроены, откроется окно Qt5. Закрой его, чтобы завершить контейнер.
-
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile, main.cpp и CMakeLists.txt |
-| 02-build.png | Сборка образа Qt5 |
-| 03-window.png | Окно Qt5 с приветствием |
-| 04-terminal.png | Команда запуска GUI-контейнера из Ubuntu WSL |
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
