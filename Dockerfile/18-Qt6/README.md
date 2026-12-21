@@ -20,6 +20,7 @@
 mkdir -p ~/docker-projects/qt6-docker-app && cd ~/docker-projects/qt6-docker-app
 touch Dockerfile main.cpp CMakeLists.txt
 code .
+# Скриншот: 01-project.png — Dockerfile, main.cpp и CMakeLists.txt в VS Code.
 ~~~
 
 ## 2. main.cpp
@@ -77,23 +78,14 @@ CMD ["./build/qt6-app"]
 
 ~~~bash
 docker build -t qt6-app .
+# Скриншот: 02-build.png — сборка Qt6 через CMake и Ninja.
 echo "$DISPLAY"
 xhost +local:docker
 docker run -it --rm -e DISPLAY="$DISPLAY" -v /tmp/.X11-unix:/tmp/.X11-unix:rw qt6-app
+# Скриншот: 03-window.png — открытое окно Qt6 с надписью и кнопкой; снимок сделай до закрытия.
 ~~~
 
 Если WSLg и X11-передача доступны, появится окно Qt6 с надписью и кнопкой. Закрой окно, чтобы завершить работу.
-
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile, main.cpp и CMakeLists.txt |
-| 02-build.png | Сборка Qt6 с помощью CMake и Ninja |
-| 03-window.png | Окно Qt6 с надписью и кнопкой |
-| 04-terminal.png | Команда запуска графического контейнера из Ubuntu WSL |
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
