@@ -20,6 +20,7 @@
 mkdir -p ~/docker-projects/pascal-app && cd ~/docker-projects/pascal-app
 touch Dockerfile hello.pas
 code .
+# Скриншот: 01-project.png — Dockerfile и hello.pas в VS Code.
 ~~~
 
 ## 2. hello.pas
@@ -45,20 +46,12 @@ CMD ["./hello"]
 
 ~~~bash
 docker build -t pascal-app .
+# Скриншот: 02-build.png — компиляция hello.pas при сборке Docker-образа.
 docker run --rm pascal-app
+# Скриншот: 03-run.png — вывод Hello from Pascal in Docker!.
 ~~~
 
 Ожидаемый вывод: **Hello from Pascal in Docker!**.
-
-## Скриншоты для отчёта
-
-Сохраняй изображения в папку `img/` рядом с этим README.
-
-| Файл | Что должно быть видно |
-|:--|:--|
-| 01-project.png | Dockerfile и исходный файл hello.pas |
-| 02-build.png | Компиляция hello.pas при сборке образа |
-| 03-run.png | Результат запуска Pascal-программы |
 
 **Статус:** WIP — инструкция подготовлена, выполнение и скриншоты ещё не добавлены.
 
